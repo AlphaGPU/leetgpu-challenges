@@ -13,6 +13,11 @@ class Challenge(ChallengeBase):
     # against a float64 reference). Running one iteration too many or too few, normalizing columns
     # before rows, subtracting a per-expert max, or recomputing the row scale after the last
     # column step changes outputs by >= 1e-1 on the targeted (non-converged) cases below.
+    # The 8,192-token and performance cases use _make_skewed, which keeps the iteration far from
+    # converged for all n_iters = 20 iterations: stopping even one iteration early is about 10x
+    # (8,192 tokens) to 16x (performance case) outside the tolerance, and stopping after ~5
+    # iterations, which is enough on well-mixed random logits, is over 1,000x outside, so a
+    # solution has to run exactly n_iters iterations.
     atol = 1e-04
     rtol = 1e-04
     num_gpus = 1
@@ -71,6 +76,21 @@ class Challenge(ChallengeBase):
         x = x.clamp(-10.0, 10.0)
         return self._case(x.to(device=self.device, dtype=torch.float32), n_iters)
 
+    def _make_skewed(self, T, E, n_iters, seed, frac_first=0.65, affinity=10.0, noise=1.0):
+        # Imbalanced router: a fraction frac_first of the tokens strongly prefers the first half of
+        # the experts (logit + affinity) and the rest strongly prefers the second half. Making the
+        # expert loads equal to T/E forces mass across the weak (about e^-affinity) coupling between
+        # the two groups, so Sinkhorn-Knopp converges slowly: the output keeps changing at every one
+        # of 20 iterations and a solver that stops early (for example when the scale factors stop
+        # changing on well-mixed random logits) fails the checker.
+        g = torch.Generator(device="cpu").manual_seed(seed)
+        x = torch.randn(T, E, generator=g) * noise
+        token_group = torch.rand(T, generator=g) >= frac_first
+        expert_group = torch.arange(E) >= E // 2
+        x += affinity * (token_group.unsqueeze(1) == expert_group.unsqueeze(0))
+        x.clamp_(-10.0, 10.0)
+        return self._case(x.to(device=self.device, dtype=torch.float32), n_iters)
+
     def generate_example_test(self) -> Dict[str, Any]:
         logits = torch.tensor(
             [[2.0, 0.0], [1.0, 0.0], [0.0, 0.0], [0.0, -1.0]],
@@ -126,10 +146,12 @@ class Challenge(ChallengeBase):
         # Maximum E with skew and few iterations.
         tests.append(self._make(2000, 256, 2, seed=8, scale=2.0, expert_bias=4.0))
 
-        # Realistic router shape: 8,192 tokens, 64 experts, 20 iterations.
-        tests.append(self._make(8192, 64, 20, seed=9, scale=1.0, expert_bias=0.5))
+        # Realistic router shape: 8,192 tokens, 64 experts, 20 iterations, imbalanced router (65%
+        # of the tokens prefer the first 32 experts). Not converged after 19 iterations, so a
+        # solver that stops early fails here as well as on the performance case.
+        tests.append(self._make_skewed(8192, 64, 20, seed=9))
 
         return tests
 
     def generate_performance_test(self) -> Dict[str, Any]:
-        return self._make(524288, 128, 20, seed=0, scale=1.0, expert_bias=0.5)
+        return self._make_skewed(524288, 128, 20, seed=0)
