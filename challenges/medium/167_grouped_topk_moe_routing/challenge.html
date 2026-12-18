@@ -1,0 +1,110 @@
+<p>
+  Implement the group-limited, bias-corrected top-k router used by DeepSeek-V3-style
+  Mixture-of-Experts models. For each of <code>T</code> tokens you are given router affinities
+  <code>scores</code> (<code>T &times; E</code>, already passed through a sigmoid) and a per-expert
+  load-balancing <code>bias</code> (length <code>E</code>). The <code>E</code> experts are split
+  into <code>n_group</code> contiguous groups of <code>E / n_group</code> experts. The bias is used
+  only to <em>choose</em> experts; the gate weights are computed from the raw scores. All
+  floating-point tensors are 32-bit; <code>topk_ids</code> is 32-bit integer.
+</p>
+
+<p>For each token <code>t</code>:</p>
+<ol>
+  <li>Biased scores: \(b_e = \text{scores}[t, e] + \text{bias}[e]\).</li>
+  <li>Group score of each group = sum of the <strong>two largest</strong> \(b_e\) in that group.</li>
+  <li>Keep the <code>topk_group</code> groups with the highest group score; experts in all other
+      groups are excluded (they can never be selected, even if every kept \(b_e\) is negative).</li>
+  <li>Among experts in the kept groups, select the <code>top_k</code> with the largest \(b_e\).
+      Write their global expert indices to <code>topk_ids[t]</code> in descending order of
+      \(b_e\).</li>
+  <li>Gate weights from the <em>raw</em> scores of the selected experts:
+      \[
+      \text{topk_weights}[t, j] = \frac{\text{scores}[t, \text{id}_j]}
+      {\sum_{i=0}^{\text{top_k}-1} \text{scores}[t, \text{id}_i] + 10^{-20}}
+      \times \text{routed_scaling_factor}
+      \]</li>
+</ol>
+<p>
+  Ties are broken by lower index: between equal group scores the group with the lower group
+  index is kept, and between equal biased scores the expert with the lower expert index is
+  selected (and placed first).
+</p>
+
+<svg width="660" height="230" viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg" style="display:block; margin:20px auto;">
+  <rect width="660" height="230" fill="#222"/>
+  <text x="330" y="22" text-anchor="middle" fill="#ccc" font-family="monospace" font-size="12">E = 8 experts, n_group = 4, topk_group = 2, top_k = 3 (Example 1, token 0)</text>
+
+  <text x="20" y="62" fill="#aaa" font-family="monospace" font-size="11">b</text>
+  <rect x="40" y="45" width="140" height="28" fill="#2a2a2a" stroke="#666"/>
+  <text x="75" y="64" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">.5</text>
+  <text x="145" y="64" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">.25</text>
+  <rect x="190" y="45" width="140" height="28" fill="#1a3a5c" stroke="#4a9eff" stroke-width="1.5"/>
+  <text x="225" y="64" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="11">.75 *</text>
+  <text x="295" y="64" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="11">.375 *</text>
+  <rect x="340" y="45" width="140" height="28" fill="#2a2a2a" stroke="#666"/>
+  <text x="375" y="64" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">.5</text>
+  <text x="445" y="64" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">0</text>
+  <rect x="490" y="45" width="140" height="28" fill="#1a3a5c" stroke="#4a9eff" stroke-width="1.5"/>
+  <text x="525" y="64" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="11">.375</text>
+  <text x="595" y="64" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="11">.875 *</text>
+
+  <text x="110" y="92" text-anchor="middle" fill="#aaa" font-family="monospace" font-size="10">group 0: .75</text>
+  <text x="260" y="92" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="10">group 1: 1.125 (kept)</text>
+  <text x="410" y="92" text-anchor="middle" fill="#aaa" font-family="monospace" font-size="10">group 2: .5</text>
+  <text x="560" y="92" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="10">group 3: 1.25 (kept)</text>
+  <text x="330" y="112" text-anchor="middle" fill="#888" font-family="monospace" font-size="10">group score = sum of top-2 biased scores in the group</text>
+
+  <text x="330" y="145" text-anchor="middle" fill="#ccc" font-family="monospace" font-size="11">top-3 of kept experts by b: 7 (.875), 2 (.75), 3 (.375, ties expert 6 &#8594; lower index)</text>
+  <text x="330" y="170" text-anchor="middle" fill="#ccc" font-family="monospace" font-size="11">weights from raw scores [.625, .75, .125] / 1.5 &#215; 2.0</text>
+  <text x="330" y="198" text-anchor="middle" fill="#ffaa44" font-family="monospace" font-size="10">expert 4 has the highest raw score (1.0) but bias -0.5 drops it out of selection</text>
+</svg>
+
+<h2>Implementation Requirements</h2>
+<ul>
+  <li>Implement the <code>solve</code> function; do not change its signature.</li>
+  <li>External libraries are not permitted.</li>
+  <li>Write the selected expert indices to <code>topk_ids</code> and the gate weights to
+      <code>topk_weights</code>, both row-major <code>T &times; top_k</code>, in descending order
+      of biased score with the tie rules above.</li>
+</ul>
+
+<h2>Example</h2>
+<p>
+  Input: <code>T</code> = 2, <code>E</code> = 8, <code>n_group</code> = 4,
+  <code>topk_group</code> = 2, <code>top_k</code> = 3, <code>routed_scaling_factor</code> = 2.0
+  \[
+  \text{scores} = \begin{bmatrix}
+  0.5 & 0.25 & 0.75 & 0.125 & 1.0 & 0.0 & 0.375 & 0.625 \\
+  0.25 & 0.25 & 0.5 & 0.5 & 0.25 & 0.75 & 0.0 & 0.0
+  \end{bmatrix}
+  \]
+  \[
+  \text{bias} = \begin{bmatrix} 0.0 & 0.0 & 0.0 & 0.25 & -0.5 & 0.0 & 0.0 & 0.25 \end{bmatrix}
+  \]
+  Output:
+  \[
+  \text{topk_ids} = \begin{bmatrix} 7 & 2 & 3 \\ 3 & 2 & 0 \end{bmatrix}, \quad
+  \text{topk_weights} = \begin{bmatrix} 0.8333 & 1.0 & 0.1667 \\ 0.8 & 0.8 & 0.4 \end{bmatrix}
+  \]
+</p>
+<p>
+  Token 1: biased scores are [0.25, 0.25, 0.5, 0.75, -0.25, 0.75, 0.0, 0.25], so the group
+  scores are [0.5, 1.25, 0.5, 0.25]. Group 1 is kept, and group 0 wins its tie with group 2.
+  Expert 5 (biased score 0.75) is excluded with group 2. Among experts 0&ndash;3 the top-3 are
+  3, 2 and then 0 (tied with 1). Weights are [0.5, 0.5, 0.25] / 1.25 &times; 2.0.
+</p>
+
+<h2>Constraints</h2>
+<ul>
+  <li>1 &le; <code>T</code> &le; 262,144</li>
+  <li>2 &le; <code>E</code> &le; 512; <code>n_group</code> divides <code>E</code> and
+      <code>E / n_group</code> &ge; 2</li>
+  <li>1 &le; <code>topk_group</code> &le; <code>n_group</code></li>
+  <li>1 &le; <code>top_k</code> &le; min(32, <code>topk_group</code> &times; <code>E / n_group</code>)</li>
+  <li><code>scores</code> values are in [0, 1] and <code>bias</code> values are in [-1, 1]; both are
+      multiples of 2<sup>-10</sup>, so biased scores and group scores are exact in float32</li>
+  <li>0 &lt; <code>routed_scaling_factor</code> &le; 16</li>
+  <li>Performance is measured with <code>T</code> = 262,144, <code>E</code> = 256,
+      <code>n_group</code> = 8, <code>topk_group</code> = 4, <code>top_k</code> = 8,
+      <code>routed_scaling_factor</code> = 2.5</li>
+</ul>
