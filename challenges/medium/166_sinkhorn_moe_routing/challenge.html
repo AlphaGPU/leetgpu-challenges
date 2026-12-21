@@ -15,33 +15,33 @@
       <polygon points="0 0,8 3,0 6" fill="#999"/>
     </marker>
   </defs>
-  <rect width="640" height="250" fill="#222" rx="8"/>
+  <rect width="640" height="250" fill="none"/>
 
-  <text x="140" y="24" fill="#ccc" font-family="monospace" font-size="13" text-anchor="middle">K = exp(logits)  (T &#215; E)</text>
-  <rect x="40" y="36" width="200" height="150" fill="#1a3a5c" stroke="#3a6a9c" rx="3"/>
-  <line x1="40" y1="66" x2="240" y2="66" stroke="#3a6a9c"/>
-  <line x1="40" y1="96" x2="240" y2="96" stroke="#3a6a9c"/>
-  <line x1="40" y1="126" x2="240" y2="126" stroke="#3a6a9c"/>
-  <line x1="40" y1="156" x2="240" y2="156" stroke="#3a6a9c"/>
-  <rect x="40" y="66" width="200" height="30" fill="#2d5a27" opacity="0.8"/>
-  <text x="140" y="86" fill="#ddd" font-family="monospace" font-size="12" text-anchor="middle">token i</text>
-  <rect x="160" y="36" width="26" height="150" fill="#7a4a1a" opacity="0.7"/>
-  <text x="173" y="204" fill="#e3b07e" font-family="monospace" font-size="12" text-anchor="middle">expert j</text>
+  <text x="140" y="24" fill="#e6e6e6" font-family="monospace" font-size="13" text-anchor="middle">K = exp(logits)  (T &#215; E)</text>
+  <rect x="40" y="36" width="200" height="150" fill="#2b394b" stroke="#5d7fac" rx="2"/>
+  <line x1="40" y1="66" x2="240" y2="66" stroke="#7b99c1"/>
+  <line x1="40" y1="96" x2="240" y2="96" stroke="#7b99c1"/>
+  <line x1="40" y1="126" x2="240" y2="126" stroke="#7b99c1"/>
+  <line x1="40" y1="156" x2="240" y2="156" stroke="#7b99c1"/>
+  <rect x="40" y="66" width="200" height="30" fill="#2f5240" opacity="0.8"/>
+  <text x="140" y="86" fill="#e6e6e6" font-family="monospace" font-size="12" text-anchor="middle">token i</text>
+  <rect x="160" y="36" width="26" height="150" fill="#5e4b36" opacity="0.7"/>
+  <text x="173" y="204" fill="#d9bfa1" font-family="monospace" font-size="12" text-anchor="middle">expert j</text>
 
-  <line x1="240" y1="81" x2="350" y2="81" stroke="#999" stroke-width="1.5" marker-end="url(#ah)"/>
-  <text x="295" y="73" fill="#aaa" font-family="monospace" font-size="11" text-anchor="middle">sum over E</text>
-  <rect x="352" y="58" width="260" height="46" fill="#2d5a27" rx="4"/>
-  <text x="482" y="78" fill="#ddd" font-family="monospace" font-size="12" text-anchor="middle">1) r_i = 1 / &#931;_j K_ij c_j</text>
-  <text x="482" y="95" fill="#ddd" font-family="monospace" font-size="11" text-anchor="middle">each token's mass &#8594; 1</text>
+  <line x1="240" y1="81" x2="350" y2="81" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="295" y="73" fill="#c4c4c8" font-family="monospace" font-size="11" text-anchor="middle">sum over E</text>
+  <rect x="352" y="58" width="260" height="46" fill="#2f5240" rx="2"/>
+  <text x="482" y="78" fill="#e6e6e6" font-family="monospace" font-size="12" text-anchor="middle">1) r_i = 1 / &#931;_j K_ij c_j</text>
+  <text x="482" y="95" fill="#e6e6e6" font-family="monospace" font-size="11" text-anchor="middle">each token's mass &#8594; 1</text>
 
-  <line x1="186" y1="186" x2="350" y2="160" stroke="#999" stroke-width="1.5" marker-end="url(#ah)"/>
-  <text x="275" y="164" fill="#aaa" font-family="monospace" font-size="11" text-anchor="middle">sum over T</text>
-  <rect x="352" y="136" width="260" height="46" fill="#7a4a1a" rx="4"/>
-  <text x="482" y="156" fill="#ddd" font-family="monospace" font-size="12" text-anchor="middle">2) c_j = (T/E) / &#931;_i K_ij r_i</text>
-  <text x="482" y="173" fill="#ddd" font-family="monospace" font-size="11" text-anchor="middle">each expert's load &#8594; T/E</text>
+  <line x1="186" y1="186" x2="350" y2="160" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="275" y="164" fill="#c4c4c8" font-family="monospace" font-size="11" text-anchor="middle">sum over T</text>
+  <rect x="352" y="136" width="260" height="46" fill="#5e4b36" rx="2"/>
+  <text x="482" y="156" fill="#e6e6e6" font-family="monospace" font-size="12" text-anchor="middle">2) c_j = (T/E) / &#931;_i K_ij r_i</text>
+  <text x="482" y="173" fill="#e6e6e6" font-family="monospace" font-size="11" text-anchor="middle">each expert's load &#8594; T/E</text>
 
-  <path d="M 612 160 Q 630 120 612 82" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-  <text x="320" y="232" fill="#999" font-family="monospace" font-size="11" text-anchor="middle">repeat n_iters times, then output[i, j] = r_i &#183; K_ij &#183; c_j</text>
+  <path d="M 612 160 Q 630 120 612 82" stroke="#8a8a8e" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+  <text x="320" y="232" fill="#c4c4c8" font-family="monospace" font-size="11" text-anchor="middle">repeat n_iters times, then output[i, j] = r_i &#183; K_ij &#183; c_j</text>
 </svg>
 
 <p>
