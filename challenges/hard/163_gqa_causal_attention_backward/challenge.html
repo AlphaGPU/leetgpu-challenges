@@ -10,26 +10,26 @@
 
 <svg width="560" height="190" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg"
      role="img" aria-label="Four query heads in two groups: query heads 0 and 1 read key/value head 0, query heads 2 and 3 read key/value head 1. In the backward pass the dK and dV contributions of heads 0 and 1 are summed into dK[0] and dV[0], and those of heads 2 and 3 into dK[1] and dV[1].">
-  <rect width="560" height="190" fill="#222" rx="8"/>
-  <text x="16" y="24" fill="#ccc" font-family="monospace" font-size="12">num_q_heads = 4, num_kv_heads = 2 (group size 2)</text>
-  <rect x="20" y="40" width="90" height="28" fill="#2196f3"/>
-  <rect x="120" y="40" width="90" height="28" fill="#2196f3"/>
-  <rect x="300" y="40" width="90" height="28" fill="#ff9800"/>
-  <rect x="400" y="40" width="90" height="28" fill="#ff9800"/>
-  <text x="34" y="59" fill="#fff" font-family="monospace" font-size="12">q head 0</text>
-  <text x="134" y="59" fill="#fff" font-family="monospace" font-size="12">q head 1</text>
-  <text x="314" y="59" fill="#fff" font-family="monospace" font-size="12">q head 2</text>
-  <text x="414" y="59" fill="#fff" font-family="monospace" font-size="12">q head 3</text>
-  <path d="M65 70 L115 130" stroke="#2196f3" stroke-width="2" fill="none"/>
-  <path d="M165 70 L115 130" stroke="#2196f3" stroke-width="2" fill="none"/>
-  <path d="M345 70 L395 130" stroke="#ff9800" stroke-width="2" fill="none"/>
-  <path d="M445 70 L395 130" stroke="#ff9800" stroke-width="2" fill="none"/>
-  <rect x="50" y="132" width="130" height="28" fill="#4caf50"/>
-  <rect x="330" y="132" width="130" height="28" fill="#4caf50"/>
-  <text x="60" y="151" fill="#fff" font-family="monospace" font-size="12">dK[0], dV[0]</text>
-  <text x="340" y="151" fill="#fff" font-family="monospace" font-size="12">dK[1], dV[1]</text>
-  <text x="196" y="105" fill="#ccc" font-family="monospace" font-size="12">sum over the group</text>
-  <text x="16" y="180" fill="#ccc" font-family="monospace" font-size="12">dQ[h] stays per query head; dK[g] and dV[g] add up their group's heads</text>
+  <rect width="560" height="190" fill="none"/>
+  <text x="16" y="24" fill="#e6e6e6" font-family="monospace" font-size="12">num_q_heads = 4, num_kv_heads = 2 (group size 2)</text>
+  <rect x="20" y="40" width="90" height="28" fill="#4a6282"/>
+  <rect x="120" y="40" width="90" height="28" fill="#4a6282"/>
+  <rect x="300" y="40" width="90" height="28" fill="#82684a"/>
+  <rect x="400" y="40" width="90" height="28" fill="#82684a"/>
+  <text x="34" y="59" fill="#e6e6e6" font-family="monospace" font-size="12">q head 0</text>
+  <text x="134" y="59" fill="#e6e6e6" font-family="monospace" font-size="12">q head 1</text>
+  <text x="314" y="59" fill="#e6e6e6" font-family="monospace" font-size="12">q head 2</text>
+  <text x="414" y="59" fill="#e6e6e6" font-family="monospace" font-size="12">q head 3</text>
+  <path d="M65 70 L115 130" stroke="#7b99c1" stroke-width="2" fill="none"/>
+  <path d="M165 70 L115 130" stroke="#7b99c1" stroke-width="2" fill="none"/>
+  <path d="M345 70 L395 130" stroke="#c1a07b" stroke-width="2" fill="none"/>
+  <path d="M445 70 L395 130" stroke="#c1a07b" stroke-width="2" fill="none"/>
+  <rect x="50" y="132" width="130" height="28" fill="#4a8266"/>
+  <rect x="330" y="132" width="130" height="28" fill="#4a8266"/>
+  <text x="60" y="151" fill="#e6e6e6" font-family="monospace" font-size="12">dK[0], dV[0]</text>
+  <text x="340" y="151" fill="#e6e6e6" font-family="monospace" font-size="12">dK[1], dV[1]</text>
+  <text x="196" y="105" fill="#e6e6e6" font-family="monospace" font-size="12">sum over the group</text>
+  <text x="16" y="180" fill="#e6e6e6" font-family="monospace" font-size="12">dQ[h] stays per query head; dK[g] and dV[g] add up their group's heads</text>
 </svg>
 
 <h2>Implementation Requirements</h2>
