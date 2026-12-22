@@ -17,69 +17,69 @@ tied embeddings, and SwiGLU gating.
 <svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"
      style="display:block; margin:20px auto; max-width:720px;"
      font-family="monospace" font-size="13">
-  <rect width="720" height="540" rx="12" fill="#222"/>
+  <rect width="720" height="540" fill="none"/>
 
   <!-- Input -->
-  <rect x="270" y="20" width="180" height="36" rx="6" fill="#335" stroke="#4477bb"/>
-  <text x="360" y="43" text-anchor="middle" fill="#ccc">Token Prompt [B,31]</text>
+  <rect x="270" y="20" width="180" height="36" rx="2" fill="#324256" stroke="#5d7fac"/>
+  <text x="360" y="43" text-anchor="middle" fill="#e6e6e6">Token Prompt [B,31]</text>
 
   <!-- Embedding -->
-  <rect x="250" y="80" width="220" height="36" rx="6" fill="#2a4a2a" stroke="#44aa66"/>
-  <text x="360" y="103" text-anchor="middle" fill="#ccc">Embed: [w0-w1*d&sup2;, -d]</text>
-  <line x1="360" y1="56" x2="360" y2="80" stroke="#666" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="250" y="80" width="220" height="36" rx="2" fill="#2a4a3a" stroke="#5dac85"/>
+  <text x="360" y="103" text-anchor="middle" fill="#e6e6e6">Embed: [w0-w1*d&sup2;, -d]</text>
+  <line x1="360" y1="56" x2="360" y2="80" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arr)"/>
 
   <!-- Unit RMSNorm 1 -->
-  <rect x="270" y="140" width="180" height="32" rx="6" fill="#333" stroke="#888"/>
-  <text x="360" y="161" text-anchor="middle" fill="#ccc">Unit RMSNorm</text>
-  <line x1="360" y1="116" x2="360" y2="140" stroke="#666" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="270" y="140" width="180" height="32" rx="2" fill="#313235" stroke="#676a6f"/>
+  <text x="360" y="161" text-anchor="middle" fill="#e6e6e6">Unit RMSNorm</text>
+  <line x1="360" y1="116" x2="360" y2="140" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arr)"/>
 
   <!-- Attention block -->
-  <rect x="200" y="195" width="320" height="105" rx="8" fill="none" stroke="#4477bb" stroke-dasharray="4"/>
-  <text x="210" y="213" fill="#4477bb" font-size="11">Self-Attention (1 head, dim=2)</text>
+  <rect x="200" y="195" width="320" height="105" rx="2" fill="none" stroke="#5d7fac" stroke-dasharray="4"/>
+  <text x="210" y="213" fill="#a1b9d9" font-size="11">Self-Attention (1 head, dim=2)</text>
 
-  <rect x="215" y="220" width="90" height="28" rx="4" fill="#335" stroke="#4477bb"/>
-  <text x="260" y="239" text-anchor="middle" fill="#ccc" font-size="11">Q Proj [2p]</text>
-  <rect x="315" y="220" width="90" height="28" rx="4" fill="#335" stroke="#4477bb"/>
-  <text x="360" y="239" text-anchor="middle" fill="#ccc" font-size="11">K Proj [0p]</text>
-  <rect x="415" y="220" width="90" height="28" rx="4" fill="#335" stroke="#4477bb"/>
-  <text x="460" y="239" text-anchor="middle" fill="#ccc" font-size="11">V Proj [1p]</text>
+  <rect x="215" y="220" width="90" height="28" rx="2" fill="#324256" stroke="#5d7fac"/>
+  <text x="260" y="239" text-anchor="middle" fill="#e6e6e6" font-size="11">Q Proj [2p]</text>
+  <rect x="315" y="220" width="90" height="28" rx="2" fill="#324256" stroke="#5d7fac"/>
+  <text x="360" y="239" text-anchor="middle" fill="#e6e6e6" font-size="11">K Proj [0p]</text>
+  <rect x="415" y="220" width="90" height="28" rx="2" fill="#324256" stroke="#5d7fac"/>
+  <text x="460" y="239" text-anchor="middle" fill="#e6e6e6" font-size="11">V Proj [1p]</text>
 
-  <rect x="215" y="258" width="290" height="28" rx="4" fill="#335" stroke="#4477bb"/>
-  <text x="360" y="277" text-anchor="middle" fill="#ccc" font-size="11">QK Norm + RoPE(&omega;=2&pi;/19) + Causal Attn</text>
+  <rect x="215" y="258" width="290" height="28" rx="2" fill="#324256" stroke="#5d7fac"/>
+  <text x="360" y="277" text-anchor="middle" fill="#e6e6e6" font-size="11">QK Norm + RoPE(&omega;=2&pi;/19) + Causal Attn</text>
 
-  <line x1="360" y1="172" x2="360" y2="195" stroke="#666" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="360" y1="172" x2="360" y2="195" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arr)"/>
 
   <!-- Residual 1 -->
-  <text x="555" y="265" fill="#888" font-size="11">+ residual</text>
-  <line x1="540" y1="98" x2="570" y2="98" stroke="#888" stroke-width="1" stroke-dasharray="3"/>
-  <line x1="570" y1="98" x2="570" y2="320" stroke="#888" stroke-width="1" stroke-dasharray="3"/>
-  <line x1="570" y1="320" x2="520" y2="320" stroke="#888" stroke-width="1" stroke-dasharray="3" marker-end="url(#arr)"/>
+  <text x="555" y="265" fill="#a6a6ab" font-size="11">+ residual</text>
+  <line x1="540" y1="98" x2="570" y2="98" stroke="#8a8a8e" stroke-width="1" stroke-dasharray="3"/>
+  <line x1="570" y1="98" x2="570" y2="320" stroke="#8a8a8e" stroke-width="1" stroke-dasharray="3"/>
+  <line x1="570" y1="320" x2="520" y2="320" stroke="#8a8a8e" stroke-width="1" stroke-dasharray="3" marker-end="url(#arr)"/>
 
   <!-- Add node 1 -->
-  <circle cx="500" cy="320" r="14" fill="#333" stroke="#888"/>
-  <text x="500" y="325" text-anchor="middle" fill="#ccc" font-size="16">+</text>
-  <line x1="360" y1="300" x2="360" y2="320" stroke="#666" stroke-width="1.5"/>
-  <line x1="360" y1="320" x2="486" y2="320" stroke="#666" stroke-width="1.5"/>
+  <circle cx="500" cy="320" r="14" fill="#313235" stroke="#676a6f"/>
+  <text x="500" y="325" text-anchor="middle" fill="#e6e6e6" font-size="16">+</text>
+  <line x1="360" y1="300" x2="360" y2="320" stroke="#6e6e73" stroke-width="1.5"/>
+  <line x1="360" y1="320" x2="486" y2="320" stroke="#6e6e73" stroke-width="1.5"/>
 
   <!-- Unit RMSNorm 2 -->
-  <rect x="270" y="350" width="180" height="32" rx="6" fill="#333" stroke="#888"/>
-  <text x="360" y="371" text-anchor="middle" fill="#ccc">Unit RMSNorm</text>
-  <line x1="500" y1="334" x2="500" y2="342" stroke="#666" stroke-width="1.5"/>
-  <line x1="500" y1="342" x2="360" y2="342" stroke="#666" stroke-width="1.5"/>
-  <line x1="360" y1="342" x2="360" y2="350" stroke="#666" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="270" y="350" width="180" height="32" rx="2" fill="#313235" stroke="#676a6f"/>
+  <text x="360" y="371" text-anchor="middle" fill="#e6e6e6">Unit RMSNorm</text>
+  <line x1="500" y1="334" x2="500" y2="342" stroke="#6e6e73" stroke-width="1.5"/>
+  <line x1="500" y1="342" x2="360" y2="342" stroke="#6e6e73" stroke-width="1.5"/>
+  <line x1="360" y1="342" x2="360" y2="350" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arr)"/>
 
   <!-- MLP block -->
-  <rect x="200" y="400" width="320" height="36" rx="6" fill="#2a4a2a" stroke="#44aa66"/>
-  <text x="360" y="423" text-anchor="middle" fill="#ccc" font-size="12">MLP: Gate + SwiGLU + Carry [3p]</text>
-  <line x1="360" y1="382" x2="360" y2="400" stroke="#666" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="200" y="400" width="320" height="36" rx="2" fill="#2a4a3a" stroke="#5dac85"/>
+  <text x="360" y="423" text-anchor="middle" fill="#e6e6e6" font-size="12">MLP: Gate + SwiGLU + Carry [3p]</text>
+  <line x1="360" y1="382" x2="360" y2="400" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arr)"/>
 
   <!-- Final norm + output -->
-  <rect x="250" y="460" width="220" height="36" rx="6" fill="#333" stroke="#888"/>
-  <text x="360" y="483" text-anchor="middle" fill="#ccc">RMSNorm [2p] + Logits</text>
-  <line x1="360" y1="436" x2="360" y2="460" stroke="#666" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="250" y="460" width="220" height="36" rx="2" fill="#313235" stroke="#676a6f"/>
+  <text x="360" y="483" text-anchor="middle" fill="#e6e6e6">RMSNorm [2p] + Logits</text>
+  <line x1="360" y1="436" x2="360" y2="460" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#arr)"/>
 
   <!-- Param counts -->
-  <text x="30" y="520" fill="#666" font-size="11">Total: 10 parameters (2+2+1+2+1+2)</text>
+  <text x="30" y="520" fill="#a6a6ab" font-size="11">Total: 10 parameters (2+2+1+2+1+2)</text>
 
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
