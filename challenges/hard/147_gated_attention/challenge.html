@@ -7,25 +7,41 @@
   are <code>float32</code>.
 </p>
 
-<svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg"
-     role="img" aria-label="4 by 4 causal attention mask: lower triangle visible, upper triangle masked">
-  <rect width="180" height="180" fill="#222" rx="8"/>
-  <rect x="10" y="10" width="40" height="40" fill="#4caf50"/>
-  <rect x="50" y="10" width="40" height="40" fill="#444"/>
-  <rect x="90" y="10" width="40" height="40" fill="#444"/>
-  <rect x="130" y="10" width="40" height="40" fill="#444"/>
-  <rect x="10" y="50" width="40" height="40" fill="#4caf50"/>
-  <rect x="50" y="50" width="40" height="40" fill="#4caf50"/>
-  <rect x="90" y="50" width="40" height="40" fill="#444"/>
-  <rect x="130" y="50" width="40" height="40" fill="#444"/>
-  <rect x="10" y="90" width="40" height="40" fill="#4caf50"/>
-  <rect x="50" y="90" width="40" height="40" fill="#4caf50"/>
-  <rect x="90" y="90" width="40" height="40" fill="#4caf50"/>
-  <rect x="130" y="90" width="40" height="40" fill="#444"/>
-  <rect x="10" y="130" width="40" height="40" fill="#4caf50"/>
-  <rect x="50" y="130" width="40" height="40" fill="#4caf50"/>
-  <rect x="90" y="130" width="40" height="40" fill="#4caf50"/>
-  <rect x="130" y="130" width="40" height="40" fill="#4caf50"/>
+<svg width="402" height="266" viewBox="0 0 402 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4 by 4 causal attention mask: lower triangle visible, upper triangle masked" style="display:block; margin:20px auto;">
+  <text x="16" y="26" fill="#e6e6e6" font-family="monospace" font-size="13" font-weight="bold">Causal attention mask (4 &#215; 4)</text>
+  <text x="149" y="46" text-anchor="middle" fill="#c4c4c8" font-family="monospace" font-size="11">key position j &#8594;</text>
+  <text x="95" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">0</text>
+  <text x="131" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">1</text>
+  <text x="167" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">2</text>
+  <text x="203" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">3</text>
+  <text x="38" y="141" text-anchor="middle" fill="#c4c4c8" font-family="monospace" font-size="11" transform="rotate(-90 38 141)">query i &#8595;</text>
+  <text x="68" y="91" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">0</text>
+  <text x="68" y="127" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">1</text>
+  <text x="68" y="163" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">2</text>
+  <text x="68" y="199" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">3</text>
+  <rect x="78" y="70" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="114" y="70" width="34" height="34" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="150" y="70" width="34" height="34" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="186" y="70" width="34" height="34" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="78" y="106" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="114" y="106" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="150" y="106" width="34" height="34" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="186" y="106" width="34" height="34" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="78" y="142" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="114" y="142" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="150" y="142" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="186" y="142" width="34" height="34" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="78" y="178" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="114" y="178" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="150" y="178" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="186" y="178" width="34" height="34" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="244" y="76" width="14" height="14" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <text x="266" y="87" fill="#c4c4c8" font-family="monospace" font-size="11">attends (j &#8804; i)</text>
+  <rect x="244" y="100" width="14" height="14" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <text x="266" y="111" fill="#c4c4c8" font-family="monospace" font-size="11">masked (score = &#8722;&#8734;)</text>
+  <text x="244" y="142" fill="#a6a6ab" font-family="monospace" font-size="10">lower triangle + diagonal:</text>
+  <text x="244" y="157" fill="#a6a6ab" font-family="monospace" font-size="10">each query sees itself</text>
+  <text x="244" y="172" fill="#a6a6ab" font-family="monospace" font-size="10">and all earlier keys</text>
 </svg>
 
 <h2>Implementation Requirements</h2>

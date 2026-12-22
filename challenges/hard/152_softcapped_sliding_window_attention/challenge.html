@@ -6,45 +6,65 @@
   heads share each key/value head. All tensors are <code>float32</code>.
 </p>
 
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
-     role="img" aria-label="6 by 6 sliding window causal mask with window_size 3: each query row sees itself and the two previous keys">
-  <rect width="200" height="200" fill="#222" rx="8"/>
-  <rect x="10" y="10" width="28" height="28" fill="#4caf50"/>
-  <rect x="40" y="10" width="28" height="28" fill="#444"/>
-  <rect x="70" y="10" width="28" height="28" fill="#444"/>
-  <rect x="100" y="10" width="28" height="28" fill="#444"/>
-  <rect x="130" y="10" width="28" height="28" fill="#444"/>
-  <rect x="160" y="10" width="28" height="28" fill="#444"/>
-  <rect x="10" y="40" width="28" height="28" fill="#4caf50"/>
-  <rect x="40" y="40" width="28" height="28" fill="#4caf50"/>
-  <rect x="70" y="40" width="28" height="28" fill="#444"/>
-  <rect x="100" y="40" width="28" height="28" fill="#444"/>
-  <rect x="130" y="40" width="28" height="28" fill="#444"/>
-  <rect x="160" y="40" width="28" height="28" fill="#444"/>
-  <rect x="10" y="70" width="28" height="28" fill="#4caf50"/>
-  <rect x="40" y="70" width="28" height="28" fill="#4caf50"/>
-  <rect x="70" y="70" width="28" height="28" fill="#4caf50"/>
-  <rect x="100" y="70" width="28" height="28" fill="#444"/>
-  <rect x="130" y="70" width="28" height="28" fill="#444"/>
-  <rect x="160" y="70" width="28" height="28" fill="#444"/>
-  <rect x="10" y="100" width="28" height="28" fill="#444"/>
-  <rect x="40" y="100" width="28" height="28" fill="#4caf50"/>
-  <rect x="70" y="100" width="28" height="28" fill="#4caf50"/>
-  <rect x="100" y="100" width="28" height="28" fill="#4caf50"/>
-  <rect x="130" y="100" width="28" height="28" fill="#444"/>
-  <rect x="160" y="100" width="28" height="28" fill="#444"/>
-  <rect x="10" y="130" width="28" height="28" fill="#444"/>
-  <rect x="40" y="130" width="28" height="28" fill="#444"/>
-  <rect x="70" y="130" width="28" height="28" fill="#4caf50"/>
-  <rect x="100" y="130" width="28" height="28" fill="#4caf50"/>
-  <rect x="130" y="130" width="28" height="28" fill="#4caf50"/>
-  <rect x="160" y="130" width="28" height="28" fill="#444"/>
-  <rect x="10" y="160" width="28" height="28" fill="#444"/>
-  <rect x="40" y="160" width="28" height="28" fill="#444"/>
-  <rect x="70" y="160" width="28" height="28" fill="#444"/>
-  <rect x="100" y="160" width="28" height="28" fill="#4caf50"/>
-  <rect x="130" y="160" width="28" height="28" fill="#4caf50"/>
-  <rect x="160" y="160" width="28" height="28" fill="#4caf50"/>
+<svg width="438" height="302" viewBox="0 0 438 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6 by 6 sliding window causal mask with window_size 3: each query row sees itself and the two previous keys" style="display:block; margin:20px auto;">
+  <text x="16" y="26" fill="#e6e6e6" font-family="monospace" font-size="13" font-weight="bold">Sliding-window causal mask (6 &#215; 6, window_size = 3)</text>
+  <text x="167" y="46" text-anchor="middle" fill="#c4c4c8" font-family="monospace" font-size="11">key position j &#8594;</text>
+  <text x="92" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">0</text>
+  <text x="122" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">1</text>
+  <text x="152" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">2</text>
+  <text x="182" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">3</text>
+  <text x="212" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">4</text>
+  <text x="242" y="62" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">5</text>
+  <text x="38" y="159" text-anchor="middle" fill="#c4c4c8" font-family="monospace" font-size="11" transform="rotate(-90 38 159)">query i &#8595;</text>
+  <text x="68" y="88" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">0</text>
+  <text x="68" y="118" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">1</text>
+  <text x="68" y="148" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">2</text>
+  <text x="68" y="178" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">3</text>
+  <text x="68" y="208" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">4</text>
+  <text x="68" y="238" text-anchor="end" fill="#a6a6ab" font-family="monospace" font-size="10">5</text>
+  <rect x="78" y="70" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="108" y="70" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="138" y="70" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="168" y="70" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="198" y="70" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="228" y="70" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="78" y="100" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="108" y="100" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="138" y="100" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="168" y="100" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="198" y="100" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="228" y="100" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="78" y="130" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="108" y="130" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="138" y="130" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="168" y="130" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="198" y="130" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="228" y="130" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="78" y="160" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="108" y="160" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="138" y="160" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="168" y="160" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="198" y="160" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="228" y="160" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="78" y="190" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="108" y="190" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="138" y="190" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="168" y="190" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="198" y="190" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="228" y="190" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="78" y="220" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="108" y="220" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="138" y="220" width="28" height="28" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <rect x="168" y="220" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="198" y="220" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="228" y="220" width="28" height="28" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <rect x="280" y="76" width="14" height="14" fill="#2b4438" stroke="#6aa385" stroke-width="1"/>
+  <text x="302" y="87" fill="#c4c4c8" font-family="monospace" font-size="11">attends</text>
+  <rect x="280" y="100" width="14" height="14" fill="#1c1c1e" stroke="#343438" stroke-width="1"/>
+  <text x="302" y="111" fill="#c4c4c8" font-family="monospace" font-size="11">masked (score = &#8722;&#8734;)</text>
+  <text x="280" y="142" fill="#a6a6ab" font-family="monospace" font-size="10">band of width 3:</text>
+  <text x="280" y="157" fill="#a6a6ab" font-family="monospace" font-size="10">each query sees itself</text>
+  <text x="280" y="172" fill="#a6a6ab" font-family="monospace" font-size="10">and the 2 previous keys</text>
 </svg>
 
 <h2>Implementation Requirements</h2>

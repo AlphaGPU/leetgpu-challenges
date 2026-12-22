@@ -17,72 +17,72 @@
   </defs>
 
   <!-- Background -->
-  <rect width="480" height="260" fill="#222" rx="8"/>
+  <rect width="480" height="260" fill="none"/>
 
   <!-- Title -->
-  <text x="240" y="22" text-anchor="middle" fill="#ccc" font-size="13" font-family="sans-serif" font-weight="bold">Causal Depthwise Conv1d (K=3, one channel shown)</text>
+  <text x="240" y="22" text-anchor="middle" fill="#e6e6e6" font-size="13" font-family="sans-serif" font-weight="bold">Causal Depthwise Conv1d (K=3, one channel shown)</text>
 
   <!-- Input row label -->
-  <text x="14" y="68" fill="#aaa" font-size="11" font-family="monospace">x[d]</text>
+  <text x="14" y="68" fill="#c4c4c8" font-size="11" font-family="monospace">x[d]</text>
 
   <!-- Input cells: positions 0..5 -->
-  <rect x="52" y="52" width="40" height="28" fill="#2a3a55" stroke="#4477bb" stroke-width="1.2" rx="3"/>
-  <text x="72" y="71" text-anchor="middle" fill="#aaccee" font-size="12" font-family="monospace">x₀</text>
+  <rect x="52" y="52" width="40" height="28" fill="#2e3d51" stroke="#5d7fac" stroke-width="1.2" rx="2"/>
+  <text x="72" y="71" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x₀</text>
 
-  <rect x="96" y="52" width="40" height="28" fill="#2a3a55" stroke="#4477bb" stroke-width="1.2" rx="3"/>
-  <text x="116" y="71" text-anchor="middle" fill="#aaccee" font-size="12" font-family="monospace">x₁</text>
+  <rect x="96" y="52" width="40" height="28" fill="#2e3d51" stroke="#5d7fac" stroke-width="1.2" rx="2"/>
+  <text x="116" y="71" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x₁</text>
 
-  <rect x="140" y="52" width="40" height="28" fill="#2a3a55" stroke="#4477bb" stroke-width="1.2" rx="3"/>
-  <text x="160" y="71" text-anchor="middle" fill="#aaccee" font-size="12" font-family="monospace">x₂</text>
+  <rect x="140" y="52" width="40" height="28" fill="#2e3d51" stroke="#5d7fac" stroke-width="1.2" rx="2"/>
+  <text x="160" y="71" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x₂</text>
 
-  <rect x="184" y="52" width="40" height="28" fill="#2a3a55" stroke="#4477bb" stroke-width="1.2" rx="3"/>
-  <text x="204" y="71" text-anchor="middle" fill="#aaccee" font-size="12" font-family="monospace">x₃</text>
+  <rect x="184" y="52" width="40" height="28" fill="#2e3d51" stroke="#5d7fac" stroke-width="1.2" rx="2"/>
+  <text x="204" y="71" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x₃</text>
 
-  <rect x="228" y="52" width="40" height="28" fill="#2a3a55" stroke="#4477bb" stroke-width="1.2" rx="3"/>
-  <text x="248" y="71" text-anchor="middle" fill="#aaccee" font-size="12" font-family="monospace">x₄</text>
+  <rect x="228" y="52" width="40" height="28" fill="#2e3d51" stroke="#5d7fac" stroke-width="1.2" rx="2"/>
+  <text x="248" y="71" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x₄</text>
 
-  <rect x="272" y="52" width="40" height="28" fill="#2a3a55" stroke="#4477bb" stroke-width="1.2" rx="3"/>
-  <text x="292" y="71" text-anchor="middle" fill="#aaccee" font-size="12" font-family="monospace">x₅</text>
+  <rect x="272" y="52" width="40" height="28" fill="#2e3d51" stroke="#5d7fac" stroke-width="1.2" rx="2"/>
+  <text x="292" y="71" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x₅</text>
 
   <!-- Kernel box -->
-  <text x="14" y="138" fill="#aaa" font-size="11" font-family="monospace">w[d]</text>
-  <rect x="140" y="118" width="40" height="28" fill="#1e3d2d" stroke="#44aa66" stroke-width="1.5" rx="3"/>
-  <text x="160" y="137" text-anchor="middle" fill="#aaeebb" font-size="12" font-family="monospace">w₀</text>
-  <rect x="184" y="118" width="40" height="28" fill="#1e3d2d" stroke="#44aa66" stroke-width="1.5" rx="3"/>
-  <text x="204" y="137" text-anchor="middle" fill="#aaeebb" font-size="12" font-family="monospace">w₁</text>
-  <rect x="228" y="118" width="40" height="28" fill="#1e3d2d" stroke="#44aa66" stroke-width="1.5" rx="3"/>
-  <text x="248" y="137" text-anchor="middle" fill="#aaeebb" font-size="12" font-family="monospace">w₂</text>
+  <text x="14" y="138" fill="#c4c4c8" font-size="11" font-family="monospace">w[d]</text>
+  <rect x="140" y="118" width="40" height="28" fill="#213a2e" stroke="#5dac85" stroke-width="1.5" rx="2"/>
+  <text x="160" y="137" text-anchor="middle" fill="#a1d9bd" font-size="12" font-family="monospace">w₀</text>
+  <rect x="184" y="118" width="40" height="28" fill="#213a2e" stroke="#5dac85" stroke-width="1.5" rx="2"/>
+  <text x="204" y="137" text-anchor="middle" fill="#a1d9bd" font-size="12" font-family="monospace">w₁</text>
+  <rect x="228" y="118" width="40" height="28" fill="#213a2e" stroke="#5dac85" stroke-width="1.5" rx="2"/>
+  <text x="248" y="137" text-anchor="middle" fill="#a1d9bd" font-size="12" font-family="monospace">w₂</text>
 
   <!-- Annotation: kernel aligned at l=4 -->
-  <text x="190" y="155" text-anchor="middle" fill="#888" font-size="10" font-family="sans-serif">kernel at l=4: reads x₂,x₃,x₄</text>
+  <text x="190" y="155" text-anchor="middle" fill="#a6a6ab" font-size="10" font-family="sans-serif">kernel at l=4: reads x₂,x₃,x₄</text>
 
   <!-- Arrow from kernel region to output -->
-  <line x1="204" y1="146" x2="204" y2="180" stroke="#999" stroke-width="1.2" marker-end="url(#ah)"/>
+  <line x1="204" y1="146" x2="204" y2="180" stroke="#8a8a8e" stroke-width="1.2" marker-end="url(#ah)"/>
 
   <!-- Output row label -->
-  <text x="14" y="208" fill="#aaa" font-size="11" font-family="monospace">y[d]</text>
+  <text x="14" y="208" fill="#c4c4c8" font-size="11" font-family="monospace">y[d]</text>
 
   <!-- Output cells -->
-  <rect x="52" y="192" width="40" height="28" fill="#3a2a2a" stroke="#884444" stroke-width="1.2" rx="3"/>
-  <text x="72" y="211" text-anchor="middle" fill="#eeccaa" font-size="11" font-family="monospace">y₀</text>
+  <rect x="52" y="192" width="40" height="28" fill="#303134" stroke="#ac635d" stroke-width="1.2" rx="2"/>
+  <text x="72" y="211" text-anchor="middle" fill="#d9bfa1" font-size="11" font-family="monospace">y₀</text>
 
-  <rect x="96" y="192" width="40" height="28" fill="#3a2a2a" stroke="#884444" stroke-width="1.2" rx="3"/>
-  <text x="116" y="211" text-anchor="middle" fill="#eeccaa" font-size="11" font-family="monospace">y₁</text>
+  <rect x="96" y="192" width="40" height="28" fill="#303134" stroke="#ac635d" stroke-width="1.2" rx="2"/>
+  <text x="116" y="211" text-anchor="middle" fill="#d9bfa1" font-size="11" font-family="monospace">y₁</text>
 
-  <rect x="140" y="192" width="40" height="28" fill="#3a2a2a" stroke="#884444" stroke-width="1.2" rx="3"/>
-  <text x="160" y="211" text-anchor="middle" fill="#eeccaa" font-size="11" font-family="monospace">y₂</text>
+  <rect x="140" y="192" width="40" height="28" fill="#303134" stroke="#ac635d" stroke-width="1.2" rx="2"/>
+  <text x="160" y="211" text-anchor="middle" fill="#d9bfa1" font-size="11" font-family="monospace">y₂</text>
 
-  <rect x="184" y="192" width="40" height="28" fill="#3a2a2a" stroke="#cc6644" stroke-width="2" rx="3"/>
-  <text x="204" y="211" text-anchor="middle" fill="#ffddaa" font-size="11" font-family="monospace" font-weight="bold">y₃</text>
+  <rect x="184" y="192" width="40" height="28" fill="#303134" stroke="#ac875d" stroke-width="2" rx="2"/>
+  <text x="204" y="211" text-anchor="middle" fill="#d9bfa1" font-size="11" font-family="monospace" font-weight="bold">y₃</text>
 
-  <rect x="228" y="192" width="40" height="28" fill="#3a2a2a" stroke="#cc6644" stroke-width="2" rx="3"/>
-  <text x="248" y="211" text-anchor="middle" fill="#ffddaa" font-size="11" font-family="monospace" font-weight="bold">y₄</text>
+  <rect x="228" y="192" width="40" height="28" fill="#303134" stroke="#ac875d" stroke-width="2" rx="2"/>
+  <text x="248" y="211" text-anchor="middle" fill="#d9bfa1" font-size="11" font-family="monospace" font-weight="bold">y₄</text>
 
-  <rect x="272" y="192" width="40" height="28" fill="#3a2a2a" stroke="#884444" stroke-width="1.2" rx="3"/>
-  <text x="292" y="211" text-anchor="middle" fill="#eeccaa" font-size="11" font-family="monospace">y₅</text>
+  <rect x="272" y="192" width="40" height="28" fill="#303134" stroke="#ac635d" stroke-width="1.2" rx="2"/>
+  <text x="292" y="211" text-anchor="middle" fill="#d9bfa1" font-size="11" font-family="monospace">y₅</text>
 
   <!-- Equation at bottom -->
-  <text x="240" y="246" text-anchor="middle" fill="#888" font-size="11" font-family="sans-serif">
+  <text x="240" y="246" text-anchor="middle" fill="#a6a6ab" font-size="11" font-family="sans-serif">
     y[d,l] = bias[d] + Σ w[d,k] · x[d, l−k]   (x[d,l−k] = 0 if l−k &lt; 0)
   </text>
 </svg>

@@ -15,49 +15,49 @@
       <path d="M0 0L10 5L0 10z" fill="#999"/>
     </marker>
   </defs>
-  <rect width="700" height="350" fill="#222"/>
+  <rect width="700" height="350" fill="none"/>
 
   <!-- ===== input: 6 candidate boxes ===== -->
-  <text x="156" y="26" text-anchor="middle" fill="#ccc" font-size="13" font-family="monospace">6 candidates</text>
+  <text x="156" y="26" text-anchor="middle" fill="#e6e6e6" font-size="13" font-family="monospace">6 candidates</text>
   <g transform="translate(30,44)">
-    <rect x="0" y="0" width="96" height="96" fill="none" stroke="#4477bb" stroke-width="2"/>
-    <text x="5" y="14" fill="#aaccee" font-size="11" font-family="monospace">0.90</text>
-    <rect x="12" y="12" width="96" height="96" fill="none" stroke="#4477bb" stroke-width="2"/>
-    <text x="17" y="105" fill="#aaccee" font-size="11" font-family="monospace">0.75</text>
-    <rect x="144" y="0" width="96" height="96" fill="none" stroke="#4477bb" stroke-width="2"/>
-    <text x="149" y="14" fill="#aaccee" font-size="11" font-family="monospace">0.95</text>
-    <rect x="156" y="12" width="96" height="96" fill="none" stroke="#4477bb" stroke-width="2"/>
-    <text x="161" y="105" fill="#aaccee" font-size="11" font-family="monospace">0.60</text>
-    <rect x="72" y="120" width="96" height="96" fill="none" stroke="#4477bb" stroke-width="2"/>
-    <text x="77" y="134" fill="#aaccee" font-size="11" font-family="monospace">0.55</text>
-    <rect x="84" y="132" width="96" height="96" fill="none" stroke="#4477bb" stroke-width="2"/>
-    <text x="89" y="225" fill="#aaccee" font-size="11" font-family="monospace">0.50</text>
+    <rect x="0" y="0" width="96" height="96" fill="none" stroke="#5d7fac" stroke-width="2"/>
+    <text x="5" y="14" fill="#a1b9d9" font-size="11" font-family="monospace">0.90</text>
+    <rect x="12" y="12" width="96" height="96" fill="none" stroke="#5d7fac" stroke-width="2"/>
+    <text x="17" y="105" fill="#a1b9d9" font-size="11" font-family="monospace">0.75</text>
+    <rect x="144" y="0" width="96" height="96" fill="none" stroke="#5d7fac" stroke-width="2"/>
+    <text x="149" y="14" fill="#a1b9d9" font-size="11" font-family="monospace">0.95</text>
+    <rect x="156" y="12" width="96" height="96" fill="none" stroke="#5d7fac" stroke-width="2"/>
+    <text x="161" y="105" fill="#a1b9d9" font-size="11" font-family="monospace">0.60</text>
+    <rect x="72" y="120" width="96" height="96" fill="none" stroke="#5d7fac" stroke-width="2"/>
+    <text x="77" y="134" fill="#a1b9d9" font-size="11" font-family="monospace">0.55</text>
+    <rect x="84" y="132" width="96" height="96" fill="none" stroke="#5d7fac" stroke-width="2"/>
+    <text x="89" y="225" fill="#a1b9d9" font-size="11" font-family="monospace">0.50</text>
   </g>
 
   <!-- ===== arrow ===== -->
-  <text x="341" y="158" text-anchor="middle" fill="#ccc" font-size="12" font-family="monospace">NMS</text>
-  <text x="341" y="176" text-anchor="middle" fill="#888" font-size="11" font-family="monospace">IoU &gt; 0.5</text>
-  <line x1="300" y1="190" x2="382" y2="190" stroke="#999" stroke-width="1.5" marker-end="url(#nmsah)"/>
+  <text x="341" y="158" text-anchor="middle" fill="#e6e6e6" font-size="12" font-family="monospace">NMS</text>
+  <text x="341" y="176" text-anchor="middle" fill="#a6a6ab" font-size="11" font-family="monospace">IoU &gt; 0.5</text>
+  <line x1="300" y1="190" x2="382" y2="190" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#nmsah)"/>
 
   <!-- ===== output: 3 survivors ===== -->
-  <text x="526" y="26" text-anchor="middle" fill="#ccc" font-size="13" font-family="monospace">3 survivors</text>
+  <text x="526" y="26" text-anchor="middle" fill="#e6e6e6" font-size="13" font-family="monospace">3 survivors</text>
   <g transform="translate(400,44)">
-    <rect x="0" y="0" width="96" height="96" fill="#1e3d2d" stroke="#44aa66" stroke-width="2.5"/>
-    <text x="5" y="14" fill="#aaeebb" font-size="11" font-family="monospace">0.90</text>
-    <rect x="12" y="12" width="96" height="96" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="4,4"/>
-    <text x="17" y="105" fill="#777" font-size="11" font-family="monospace">0.75</text>
-    <rect x="144" y="0" width="96" height="96" fill="#1e3d2d" stroke="#44aa66" stroke-width="2.5"/>
-    <text x="149" y="14" fill="#aaeebb" font-size="11" font-family="monospace">0.95</text>
-    <rect x="156" y="12" width="96" height="96" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="4,4"/>
-    <text x="161" y="105" fill="#777" font-size="11" font-family="monospace">0.60</text>
-    <rect x="72" y="120" width="96" height="96" fill="#1e3d2d" stroke="#44aa66" stroke-width="2.5"/>
-    <text x="77" y="134" fill="#aaeebb" font-size="11" font-family="monospace">0.55</text>
-    <rect x="84" y="132" width="96" height="96" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="4,4"/>
-    <text x="89" y="225" fill="#777" font-size="11" font-family="monospace">0.50</text>
+    <rect x="0" y="0" width="96" height="96" fill="#213a2e" stroke="#5dac85" stroke-width="2.5"/>
+    <text x="5" y="14" fill="#a1d9bd" font-size="11" font-family="monospace">0.90</text>
+    <rect x="12" y="12" width="96" height="96" fill="none" stroke="#62656a" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="17" y="105" fill="#a6a6ab" font-size="11" font-family="monospace">0.75</text>
+    <rect x="144" y="0" width="96" height="96" fill="#213a2e" stroke="#5dac85" stroke-width="2.5"/>
+    <text x="149" y="14" fill="#a1d9bd" font-size="11" font-family="monospace">0.95</text>
+    <rect x="156" y="12" width="96" height="96" fill="none" stroke="#62656a" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="161" y="105" fill="#a6a6ab" font-size="11" font-family="monospace">0.60</text>
+    <rect x="72" y="120" width="96" height="96" fill="#213a2e" stroke="#5dac85" stroke-width="2.5"/>
+    <text x="77" y="134" fill="#a1d9bd" font-size="11" font-family="monospace">0.55</text>
+    <rect x="84" y="132" width="96" height="96" fill="none" stroke="#62656a" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="89" y="225" fill="#a6a6ab" font-size="11" font-family="monospace">0.50</text>
   </g>
 
-  <text x="526" y="304" text-anchor="middle" fill="#ccc" font-size="12" font-family="monospace">keep = [1, 0, 1, 0, 1, 0]</text>
-  <text x="526" y="326" text-anchor="middle" fill="#888" font-size="11" font-family="monospace">solid = kept, dashed = suppressed</text>
+  <text x="526" y="304" text-anchor="middle" fill="#e6e6e6" font-size="12" font-family="monospace">keep = [1, 0, 1, 0, 1, 0]</text>
+  <text x="526" y="326" text-anchor="middle" fill="#a6a6ab" font-size="11" font-family="monospace">solid = kept, dashed = suppressed</text>
 </svg>
 
 <p>The overlap of two boxes \(a\) and \(b\) is measured by their intersection over union:</p>
