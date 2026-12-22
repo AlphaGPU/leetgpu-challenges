@@ -30,33 +30,33 @@
   selected (and placed first).
 </p>
 
-<svg width="660" height="230" viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg" style="display:block; margin:20px auto;">
-  <rect width="660" height="230" fill="#222"/>
-  <text x="330" y="22" text-anchor="middle" fill="#ccc" font-family="monospace" font-size="12">E = 8 experts, n_group = 4, topk_group = 2, top_k = 3 (Example 1, token 0)</text>
+<svg width="660" height="230" viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg" style="display:block; margin:20px auto; max-width:100%; height:auto;">
+  <rect width="660" height="230" fill="none"/>
+  <text x="330" y="22" text-anchor="middle" fill="#e6e6e6" font-family="monospace" font-size="12">E = 8 experts, n_group = 4, topk_group = 2, top_k = 3 (Example 1, token 0)</text>
 
-  <text x="20" y="62" fill="#aaa" font-family="monospace" font-size="11">b</text>
-  <rect x="40" y="45" width="140" height="28" fill="#2a2a2a" stroke="#666"/>
-  <text x="75" y="64" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">.5</text>
-  <text x="145" y="64" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">.25</text>
-  <rect x="190" y="45" width="140" height="28" fill="#1a3a5c" stroke="#4a9eff" stroke-width="1.5"/>
-  <text x="225" y="64" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="11">.75 *</text>
-  <text x="295" y="64" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="11">.375 *</text>
-  <rect x="340" y="45" width="140" height="28" fill="#2a2a2a" stroke="#666"/>
-  <text x="375" y="64" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">.5</text>
-  <text x="445" y="64" text-anchor="middle" fill="#888" font-family="monospace" font-size="11">0</text>
-  <rect x="490" y="45" width="140" height="28" fill="#1a3a5c" stroke="#4a9eff" stroke-width="1.5"/>
-  <text x="525" y="64" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="11">.375</text>
-  <text x="595" y="64" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="11">.875 *</text>
+  <text x="20" y="62" fill="#c4c4c8" font-family="monospace" font-size="11">b</text>
+  <rect x="40" y="45" width="140" height="28" fill="#313235" stroke="#676a6f"/>
+  <text x="75" y="64" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="11">.5</text>
+  <text x="145" y="64" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="11">.25</text>
+  <rect x="190" y="45" width="140" height="28" fill="#2b394b" stroke="#5d7fac" stroke-width="1.5"/>
+  <text x="225" y="64" text-anchor="middle" fill="#a1b9d9" font-family="monospace" font-size="11">.75 *</text>
+  <text x="295" y="64" text-anchor="middle" fill="#a1b9d9" font-family="monospace" font-size="11">.375 *</text>
+  <rect x="340" y="45" width="140" height="28" fill="#313235" stroke="#676a6f"/>
+  <text x="375" y="64" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="11">.5</text>
+  <text x="445" y="64" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="11">0</text>
+  <rect x="490" y="45" width="140" height="28" fill="#2b394b" stroke="#5d7fac" stroke-width="1.5"/>
+  <text x="525" y="64" text-anchor="middle" fill="#a1b9d9" font-family="monospace" font-size="11">.375</text>
+  <text x="595" y="64" text-anchor="middle" fill="#a1b9d9" font-family="monospace" font-size="11">.875 *</text>
 
-  <text x="110" y="92" text-anchor="middle" fill="#aaa" font-family="monospace" font-size="10">group 0: .75</text>
-  <text x="260" y="92" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="10">group 1: 1.125 (kept)</text>
-  <text x="410" y="92" text-anchor="middle" fill="#aaa" font-family="monospace" font-size="10">group 2: .5</text>
-  <text x="560" y="92" text-anchor="middle" fill="#4a9eff" font-family="monospace" font-size="10">group 3: 1.25 (kept)</text>
-  <text x="330" y="112" text-anchor="middle" fill="#888" font-family="monospace" font-size="10">group score = sum of top-2 biased scores in the group</text>
+  <text x="110" y="92" text-anchor="middle" fill="#c4c4c8" font-family="monospace" font-size="10">group 0: .75</text>
+  <text x="260" y="92" text-anchor="middle" fill="#a1b9d9" font-family="monospace" font-size="10">group 1: 1.125 (kept)</text>
+  <text x="410" y="92" text-anchor="middle" fill="#c4c4c8" font-family="monospace" font-size="10">group 2: .5</text>
+  <text x="560" y="92" text-anchor="middle" fill="#a1b9d9" font-family="monospace" font-size="10">group 3: 1.25 (kept)</text>
+  <text x="330" y="112" text-anchor="middle" fill="#a6a6ab" font-family="monospace" font-size="10">group score = sum of top-2 biased scores in the group</text>
 
-  <text x="330" y="145" text-anchor="middle" fill="#ccc" font-family="monospace" font-size="11">top-3 of kept experts by b: 7 (.875), 2 (.75), 3 (.375, ties expert 6 &#8594; lower index)</text>
-  <text x="330" y="170" text-anchor="middle" fill="#ccc" font-family="monospace" font-size="11">weights from raw scores [.625, .75, .125] / 1.5 &#215; 2.0</text>
-  <text x="330" y="198" text-anchor="middle" fill="#ffaa44" font-family="monospace" font-size="10">expert 4 has the highest raw score (1.0) but bias -0.5 drops it out of selection</text>
+  <text x="330" y="145" text-anchor="middle" fill="#e6e6e6" font-family="monospace" font-size="11">top-3 of kept experts by b: 7 (.875), 2 (.75), 3 (.375, ties expert 6 &#8594; lower index)</text>
+  <text x="330" y="170" text-anchor="middle" fill="#e6e6e6" font-family="monospace" font-size="11">weights from raw scores [.625, .75, .125] / 1.5 &#215; 2.0</text>
+  <text x="330" y="198" text-anchor="middle" fill="#d9bfa1" font-family="monospace" font-size="10">expert 4 has the highest raw score (1.0) but bias -0.5 drops it out of selection</text>
 </svg>
 
 <h2>Implementation Requirements</h2>
