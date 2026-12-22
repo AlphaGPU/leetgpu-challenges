@@ -9,7 +9,7 @@
 
 <svg width="620" height="300" viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg"
      style="display:block; margin:20px auto; font-family:monospace;">
-  <rect width="620" height="300" fill="#222" rx="8"/>
+  <rect width="620" height="300" fill="none"/>
   <defs>
     <marker id="ab" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
       <path d="M0,0 L0,7 L7,3.5 z" fill="#4a8abf"/>
@@ -22,98 +22,98 @@
   <!-- ============================================================ -->
   <!-- TOP: block_table as a proper table                           -->
   <!-- ============================================================ -->
-  <text x="16" y="18" fill="#666" font-size="10">block_table</text>
+  <text x="16" y="18" fill="#a6a6ab" font-size="10">block_table</text>
 
   <!-- Column headers -->
-  <text x="168" y="18" fill="#888" font-size="9" text-anchor="middle">blk 0</text>
-  <text x="218" y="18" fill="#888" font-size="9" text-anchor="middle">blk 1</text>
-  <text x="268" y="18" fill="#888" font-size="9" text-anchor="middle">blk 2</text>
+  <text x="168" y="18" fill="#a6a6ab" font-size="9" text-anchor="middle">blk 0</text>
+  <text x="218" y="18" fill="#a6a6ab" font-size="9" text-anchor="middle">blk 1</text>
+  <text x="268" y="18" fill="#a6a6ab" font-size="9" text-anchor="middle">blk 2</text>
 
   <!-- Seq 0 row -->
-  <text x="100" y="40" fill="#4a8abf" font-size="10" text-anchor="end">seq 0</text>
-  <rect x="114" y="26" width="48" height="22" rx="3" fill="#2a3a4a" stroke="#4a8abf" stroke-width="1.5"/>
-  <text x="138" y="42" text-anchor="middle" fill="#4a8abf" font-size="11" font-weight="bold">3</text>
-  <rect x="164" y="26" width="48" height="22" rx="3" fill="#2a3a4a" stroke="#4a8abf" stroke-width="1.5"/>
-  <text x="188" y="42" text-anchor="middle" fill="#4a8abf" font-size="11" font-weight="bold">7</text>
-  <rect x="214" y="26" width="48" height="22" rx="3" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
-  <text x="238" y="42" text-anchor="middle" fill="#555" font-size="10">&#x2014;</text>
+  <text x="100" y="40" fill="#a1b9d9" font-size="10" text-anchor="end">seq 0</text>
+  <rect x="114" y="26" width="48" height="22" rx="2" fill="#2a384a" stroke="#5d7fac" stroke-width="1.5"/>
+  <text x="138" y="42" text-anchor="middle" fill="#a1b9d9" font-size="11" font-weight="bold">3</text>
+  <rect x="164" y="26" width="48" height="22" rx="2" fill="#2a384a" stroke="#5d7fac" stroke-width="1.5"/>
+  <text x="188" y="42" text-anchor="middle" fill="#a1b9d9" font-size="11" font-weight="bold">7</text>
+  <rect x="214" y="26" width="48" height="22" rx="2" fill="#28292c" stroke="#525458" stroke-width="1"/>
+  <text x="238" y="42" text-anchor="middle" fill="#a6a6ab" font-size="10">&#x2014;</text>
 
   <!-- Seq 1 row -->
-  <text x="100" y="68" fill="#52b788" font-size="10" text-anchor="end">seq 1</text>
-  <rect x="114" y="54" width="48" height="22" rx="3" fill="#2a4a38" stroke="#52b788" stroke-width="1.5"/>
-  <text x="138" y="70" text-anchor="middle" fill="#52b788" font-size="11" font-weight="bold">1</text>
-  <rect x="164" y="54" width="48" height="22" rx="3" fill="#2a4a38" stroke="#52b788" stroke-width="1.5"/>
-  <text x="188" y="70" text-anchor="middle" fill="#52b788" font-size="11" font-weight="bold">5</text>
-  <rect x="214" y="54" width="48" height="22" rx="3" fill="#2a4a38" stroke="#52b788" stroke-width="1.5"/>
-  <text x="238" y="70" text-anchor="middle" fill="#52b788" font-size="11" font-weight="bold">9</text>
+  <text x="100" y="68" fill="#a1d9bd" font-size="10" text-anchor="end">seq 1</text>
+  <rect x="114" y="54" width="48" height="22" rx="2" fill="#2a4a3a" stroke="#5dac85" stroke-width="1.5"/>
+  <text x="138" y="70" text-anchor="middle" fill="#a1d9bd" font-size="11" font-weight="bold">1</text>
+  <rect x="164" y="54" width="48" height="22" rx="2" fill="#2a4a3a" stroke="#5dac85" stroke-width="1.5"/>
+  <text x="188" y="70" text-anchor="middle" fill="#a1d9bd" font-size="11" font-weight="bold">5</text>
+  <rect x="214" y="54" width="48" height="22" rx="2" fill="#2a4a3a" stroke="#5dac85" stroke-width="1.5"/>
+  <text x="238" y="70" text-anchor="middle" fill="#a1d9bd" font-size="11" font-weight="bold">9</text>
 
-  <text x="190" y="92" fill="#888" font-size="9" text-anchor="middle">values = physical block indices in pool &#x2193;</text>
+  <text x="190" y="92" fill="#a6a6ab" font-size="9" text-anchor="middle">values = physical block indices in pool &#x2193;</text>
 
   <!-- ============================================================ -->
   <!-- MIDDLE: KV cache pool as a horizontal memory strip           -->
   <!-- ============================================================ -->
-  <text x="16" y="118" fill="#666" font-size="10">K_cache / V_cache pool (GPU memory)</text>
+  <text x="16" y="118" fill="#a6a6ab" font-size="10">K_cache / V_cache pool (GPU memory)</text>
 
   <!-- 10 blocks in a horizontal strip -->
   <!-- blk 0 (unused) -->
-  <rect x="16" y="128" width="54" height="36" rx="3" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
-  <text x="43" y="151" text-anchor="middle" fill="#666" font-size="9">blk 0</text>
+  <rect x="16" y="128" width="54" height="36" rx="2" fill="#28292c" stroke="#525458" stroke-width="1"/>
+  <text x="43" y="151" text-anchor="middle" fill="#a6a6ab" font-size="9">blk 0</text>
 
   <!-- blk 1 (seq 1) -->
-  <rect x="74" y="128" width="54" height="36" rx="3" fill="#2a4a38" stroke="#52b788" stroke-width="1.5"/>
-  <text x="101" y="148" text-anchor="middle" fill="#52b788" font-size="9">blk 1</text>
-  <text x="101" y="159" text-anchor="middle" fill="#52b788" font-size="7">seq1.0</text>
+  <rect x="74" y="128" width="54" height="36" rx="2" fill="#2a4a3a" stroke="#5dac85" stroke-width="1.5"/>
+  <text x="101" y="148" text-anchor="middle" fill="#a1d9bd" font-size="9">blk 1</text>
+  <text x="101" y="159" text-anchor="middle" fill="#a1d9bd" font-size="7">seq1.0</text>
 
   <!-- blk 2 (unused) -->
-  <rect x="132" y="128" width="54" height="36" rx="3" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
-  <text x="159" y="151" text-anchor="middle" fill="#666" font-size="9">blk 2</text>
+  <rect x="132" y="128" width="54" height="36" rx="2" fill="#28292c" stroke="#525458" stroke-width="1"/>
+  <text x="159" y="151" text-anchor="middle" fill="#a6a6ab" font-size="9">blk 2</text>
 
   <!-- blk 3 (seq 0) -->
-  <rect x="190" y="128" width="54" height="36" rx="3" fill="#2a3a4a" stroke="#4a8abf" stroke-width="1.5"/>
-  <text x="217" y="148" text-anchor="middle" fill="#4a8abf" font-size="9">blk 3</text>
-  <text x="217" y="159" text-anchor="middle" fill="#4a8abf" font-size="7">seq0.0</text>
+  <rect x="190" y="128" width="54" height="36" rx="2" fill="#2a384a" stroke="#5d7fac" stroke-width="1.5"/>
+  <text x="217" y="148" text-anchor="middle" fill="#a1b9d9" font-size="9">blk 3</text>
+  <text x="217" y="159" text-anchor="middle" fill="#a1b9d9" font-size="7">seq0.0</text>
 
   <!-- blk 4 (unused) -->
-  <rect x="248" y="128" width="54" height="36" rx="3" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
-  <text x="275" y="151" text-anchor="middle" fill="#666" font-size="9">blk 4</text>
+  <rect x="248" y="128" width="54" height="36" rx="2" fill="#28292c" stroke="#525458" stroke-width="1"/>
+  <text x="275" y="151" text-anchor="middle" fill="#a6a6ab" font-size="9">blk 4</text>
 
   <!-- blk 5 (seq 1) -->
-  <rect x="306" y="128" width="54" height="36" rx="3" fill="#2a4a38" stroke="#52b788" stroke-width="1.5"/>
-  <text x="333" y="148" text-anchor="middle" fill="#52b788" font-size="9">blk 5</text>
-  <text x="333" y="159" text-anchor="middle" fill="#52b788" font-size="7">seq1.1</text>
+  <rect x="306" y="128" width="54" height="36" rx="2" fill="#2a4a3a" stroke="#5dac85" stroke-width="1.5"/>
+  <text x="333" y="148" text-anchor="middle" fill="#a1d9bd" font-size="9">blk 5</text>
+  <text x="333" y="159" text-anchor="middle" fill="#a1d9bd" font-size="7">seq1.1</text>
 
   <!-- blk 6 (unused) -->
-  <rect x="364" y="128" width="54" height="36" rx="3" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
-  <text x="391" y="151" text-anchor="middle" fill="#666" font-size="9">blk 6</text>
+  <rect x="364" y="128" width="54" height="36" rx="2" fill="#28292c" stroke="#525458" stroke-width="1"/>
+  <text x="391" y="151" text-anchor="middle" fill="#a6a6ab" font-size="9">blk 6</text>
 
   <!-- blk 7 (seq 0) -->
-  <rect x="422" y="128" width="54" height="36" rx="3" fill="#2a3a4a" stroke="#4a8abf" stroke-width="1.5"/>
-  <text x="449" y="148" text-anchor="middle" fill="#4a8abf" font-size="9">blk 7</text>
-  <text x="449" y="159" text-anchor="middle" fill="#4a8abf" font-size="7">seq0.1</text>
+  <rect x="422" y="128" width="54" height="36" rx="2" fill="#2a384a" stroke="#5d7fac" stroke-width="1.5"/>
+  <text x="449" y="148" text-anchor="middle" fill="#a1b9d9" font-size="9">blk 7</text>
+  <text x="449" y="159" text-anchor="middle" fill="#a1b9d9" font-size="7">seq0.1</text>
 
   <!-- blk 8 (unused) -->
-  <rect x="480" y="128" width="54" height="36" rx="3" fill="#2a2a2a" stroke="#555" stroke-width="1"/>
-  <text x="507" y="151" text-anchor="middle" fill="#666" font-size="9">blk 8</text>
+  <rect x="480" y="128" width="54" height="36" rx="2" fill="#28292c" stroke="#525458" stroke-width="1"/>
+  <text x="507" y="151" text-anchor="middle" fill="#a6a6ab" font-size="9">blk 8</text>
 
   <!-- blk 9 (seq 1) -->
-  <rect x="538" y="128" width="54" height="36" rx="3" fill="#2a4a38" stroke="#52b788" stroke-width="1.5"/>
-  <text x="565" y="148" text-anchor="middle" fill="#52b788" font-size="9">blk 9</text>
-  <text x="565" y="159" text-anchor="middle" fill="#52b788" font-size="7">seq1.2</text>
+  <rect x="538" y="128" width="54" height="36" rx="2" fill="#2a4a3a" stroke="#5dac85" stroke-width="1.5"/>
+  <text x="565" y="148" text-anchor="middle" fill="#a1d9bd" font-size="9">blk 9</text>
+  <text x="565" y="159" text-anchor="middle" fill="#a1d9bd" font-size="7">seq1.2</text>
 
   <!-- ============================================================ -->
   <!-- BOTTOM: Attention computation                                -->
   <!-- ============================================================ -->
-  <rect x="16" y="186" width="588" height="100" rx="5" fill="#1a1a1a" stroke="#666" stroke-width="1"/>
-  <text x="310" y="208" text-anchor="middle" fill="#ccc" font-size="11" font-weight="bold">Decode Attention (per sequence s, per head h)</text>
+  <rect x="16" y="186" width="588" height="100" rx="2" fill="#191a1b" stroke="#62656a" stroke-width="1"/>
+  <text x="310" y="208" text-anchor="middle" fill="#e6e6e6" font-size="11" font-weight="bold">Decode Attention (per sequence s, per head h)</text>
 
-  <text x="36" y="232" fill="#ffcc66" font-size="10">1.</text>
-  <text x="56" y="232" fill="#aaa" font-size="10">Gather K, V: token t is at pool[ block_table[s, t/B] ], offset t%B</text>
+  <text x="36" y="232" fill="#d9bfa1" font-size="10">1.</text>
+  <text x="56" y="232" fill="#c4c4c8" font-size="10">Gather K, V: token t is at pool[ block_table[s, t/B] ], offset t%B</text>
 
-  <text x="36" y="254" fill="#ffcc66" font-size="10">2.</text>
-  <text x="56" y="254" fill="#aaa" font-size="10">scores[t] = Q[s,h] &#xb7; K[s,h,t] / &#x221a;head_dim     for t = 0 .. context_lens[s]-1</text>
+  <text x="36" y="254" fill="#d9bfa1" font-size="10">2.</text>
+  <text x="56" y="254" fill="#c4c4c8" font-size="10">scores[t] = Q[s,h] &#xb7; K[s,h,t] / &#x221a;head_dim     for t = 0 .. context_lens[s]-1</text>
 
-  <text x="36" y="276" fill="#ffcc66" font-size="10">3.</text>
-  <text x="56" y="276" fill="#aaa" font-size="10">output[s,h] = &#x2211;_t softmax(scores)[t] &#xb7; V[s,h,t]</text>
+  <text x="36" y="276" fill="#d9bfa1" font-size="10">3.</text>
+  <text x="56" y="276" fill="#c4c4c8" font-size="10">output[s,h] = &#x2211;_t softmax(scores)[t] &#xb7; V[s,h,t]</text>
 </svg>
 
 <h2>Implementation Requirements</h2>
