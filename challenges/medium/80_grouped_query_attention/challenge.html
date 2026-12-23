@@ -181,7 +181,7 @@ the same key and value head. All tensors use <code>float32</code>.
   <li>1 &le; <code>num_kv_heads</code> &le; <code>num_q_heads</code> &le; 64</li>
   <li><code>num_q_heads</code> is divisible by <code>num_kv_heads</code></li>
   <li>1 &le; <code>seq_len</code> &le; 4,096</li>
-  <li>8 &le; <code>head_dim</code> &le; 256; <code>head_dim</code> is a multiple of 8</li>
+  <li>4 &le; <code>head_dim</code> &le; 256; <code>head_dim</code> is a multiple of 4</li>
   <li>All tensor values are <code>float32</code></li>
   <li>Performance is measured with <code>num_q_heads</code> = 32, <code>num_kv_heads</code> = 8, <code>seq_len</code> = 1,024, <code>head_dim</code> = 128</li>
 </ul>
