@@ -71,9 +71,9 @@ class Challenge(ChallengeBase):
     def generate_example_test(self) -> Dict[str, Any]:
         dtype = torch.int8
         device = self.device
-        A = torch.tensor([[1, 2], [3, 4]], dtype=dtype, device=device).flatten()
-        B = torch.tensor([[5, 6], [7, 8]], dtype=dtype, device=device).flatten()
-        C = torch.tensor([[0, 0], [0, 0]], dtype=dtype, device=device).flatten()
+        A = torch.tensor([[1, 2], [3, 4]], dtype=dtype, device=device)
+        B = torch.tensor([[5, 6], [7, 8]], dtype=dtype, device=device)
+        C = torch.tensor([[0, 0], [0, 0]], dtype=dtype, device=device)
 
         return {
             "A": A,
@@ -213,9 +213,9 @@ class Challenge(ChallengeBase):
         shape_A = (8192, 2048)
         shape_B = (2048, 4096)
         shape_C = (8192, 4096)
-        A = torch.randint(-128, 128, (shape_A[0] * shape_A[1],), dtype=dtype, device=device)
-        B = torch.randint(-128, 128, (shape_B[0] * shape_B[1],), dtype=dtype, device=device)
-        C = torch.empty(shape_C[0] * shape_C[1], dtype=dtype, device=device)
+        A = torch.randint(-128, 128, shape_A, dtype=dtype, device=device)
+        B = torch.randint(-128, 128, shape_B, dtype=dtype, device=device)
+        C = torch.empty(shape_C, dtype=dtype, device=device)
         M = 8192
         N = 4096
         K = 2048

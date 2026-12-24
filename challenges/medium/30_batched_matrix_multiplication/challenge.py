@@ -57,22 +57,22 @@ class Challenge(ChallengeBase):
             [[[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]], [[7.0, 8.0, 9.0], [10.0, 11.0, 12.0]]],
             device=device,
             dtype=dtype,
-        ).flatten()
+        )
         B1 = torch.tensor(
             [[[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]], [[6.0, 5.0], [4.0, 3.0], [2.0, 1.0]]],
             device=device,
             dtype=dtype,
-        ).flatten()
+        )
         C1 = torch.empty((2, 2, 2), device=device, dtype=dtype)
         tests.append({"A": A1, "B": B1, "C": C1, "BATCH": 2, "M": 2, "N": 2, "K": 3})
 
         # 2. single_batch
         A2 = torch.tensor(
             [[[1.0, 0.0, 2.0], [0.0, 1.0, 2.0], [2.0, 1.0, 0.0]]], device=device, dtype=dtype
-        ).flatten()
+        )
         B2 = torch.tensor(
             [[[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 1.0, 2.0]]], device=device, dtype=dtype
-        ).flatten()
+        )
         C2 = torch.empty((1, 3, 3), device=device, dtype=dtype)
         tests.append({"A": A2, "B": B2, "C": C2, "BATCH": 1, "M": 3, "N": 3, "K": 3})
 
