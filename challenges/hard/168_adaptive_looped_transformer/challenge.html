@@ -1,0 +1,196 @@
+<p>
+  Implement an <strong>adaptive early-exit looped transformer</strong>. A single shared transformer
+  block is applied repeatedly to a sequence of token states, and a learned halting gate lets each
+  token stop after its own number of iterations. Given the input states \(x\) of shape
+  <code>(seq_len, 256)</code>, a packed weight buffer, the loop limit <code>max_loops</code> and a
+  halting <code>threshold</code>, write each token's state at the iteration where it halts to
+  <code>output</code>.
+</p>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" style="display:block; margin:20px auto;">
+  <defs>
+    <marker id="lt-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="150" text-anchor="middle" fill="#e6e6e6" font-size="13" font-family="monospace">x</text>
+  <line x1="42" y1="146" x2="78" y2="146" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#lt-ah)"/>
+
+  <!-- shared block -->
+  <rect x="80" y="60" width="250" height="180" rx="4" fill="none" stroke="#676a6f" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="205" y="50" text-anchor="middle" fill="#a6a6ab" font-size="12" font-family="sans-serif">shared block B (same weights every loop)</text>
+
+  <rect x="100" y="80" width="210" height="28" rx="2" fill="#313235" stroke="#676a6f" stroke-width="1"/>
+  <text x="205" y="99" text-anchor="middle" fill="#e6e6e6" font-size="12" font-family="sans-serif">RMSNorm 1</text>
+  <line x1="205" y1="108" x2="205" y2="120" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#lt-ah)"/>
+
+  <rect x="100" y="122" width="210" height="28" rx="2" fill="#273444" stroke="#5d7fac" stroke-width="1"/>
+  <text x="205" y="141" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="sans-serif">Causal Multi-Head Attention</text>
+  <line x1="205" y1="150" x2="205" y2="162" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#lt-ah)"/>
+
+  <rect x="100" y="164" width="210" height="28" rx="2" fill="#313235" stroke="#676a6f" stroke-width="1"/>
+  <text x="205" y="183" text-anchor="middle" fill="#e6e6e6" font-size="12" font-family="sans-serif">RMSNorm 2</text>
+  <line x1="205" y1="192" x2="205" y2="204" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#lt-ah)"/>
+
+  <rect x="100" y="206" width="210" height="28" rx="2" fill="#213a2e" stroke="#5dac85" stroke-width="1"/>
+  <text x="205" y="225" text-anchor="middle" fill="#a1d9bd" font-size="12" font-family="sans-serif">SwiGLU FFN</text>
+
+  <!-- block output to gate -->
+  <line x1="330" y1="146" x2="372" y2="146" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#lt-ah)"/>
+
+  <rect x="374" y="122" width="110" height="48" rx="2" fill="#443327" stroke="#ac7f5d" stroke-width="1"/>
+  <text x="429" y="142" text-anchor="middle" fill="#d9bda1" font-size="12" font-family="sans-serif">Halting gate</text>
+  <text x="429" y="158" text-anchor="middle" fill="#d9bda1" font-size="11" font-family="monospace">p = sigmoid(.)</text>
+
+  <!-- feedback loop -->
+  <path d="M429 170 L429 270 L205 270 L205 242" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#lt-ah)"/>
+  <text x="317" y="286" text-anchor="middle" fill="#a6a6ab" font-size="11" font-family="sans-serif">active tokens loop again (halted tokens stay frozen)</text>
+
+  <!-- output -->
+  <line x1="484" y1="146" x2="520" y2="146" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#lt-ah)"/>
+  <text x="540" y="150" text-anchor="middle" fill="#e6e6e6" font-size="13" font-family="monospace">out</text>
+</svg>
+
+<p>
+  The shared block \(B\) is a pre-norm transformer block with RMSNorm, causal multi-head
+  self-attention and a SwiGLU feed-forward network. None of the projections has a bias term.
+  For a sequence state \(h \in \mathbb{R}^{S \times 256}\), with \(S = \)<code>seq_len</code>:
+</p>
+
+\[
+\begin{aligned}
+\text{RMSNorm}(z, w) &= \frac{z}{\sqrt{\frac{1}{256}\sum_{j} z_j^2 + \varepsilon}} \odot w, \quad \varepsilon = 10^{-5} \\[6pt]
+z &= \text{RMSNorm}(h, w_1) \\[4pt]
+Q = z W_Q^\top,\; K &= z W_K^\top,\; V = z W_V^\top, \quad \text{each reshaped to } (S, 8, 32) \\[4pt]
+\text{head}_r &= \text{softmax}\!\left(\frac{Q_r K_r^\top}{\sqrt{32}} + M_{\text{causal}}\right) V_r \\[4pt]
+h' &= h + \text{Concat}(\text{head}_1, \ldots, \text{head}_8)\, W_O^\top \\[4pt]
+B(h) &= h' + \bigl(\text{SiLU}(\text{RMSNorm}(h', w_2)\, W_{\text{gate}}^\top) \odot \text{RMSNorm}(h', w_2)\, W_{\text{up}}^\top\bigr) W_{\text{down}}^\top
+\end{aligned}
+\]
+
+<p>
+  where \(M_{\text{causal}}\) is the causal mask (\(0\) for key positions \(j \le i\) and
+  \(-\infty\) for \(j &gt; i\)), a token always attends to itself, heads are concatenated in head
+  order, and \(\text{SiLU}(a) = a \cdot \sigma(a)\).
+</p>
+
+<p><strong>Looped execution and halting.</strong></p>
+<p>
+  Loops are numbered \(t = 0, 1, \ldots, T-1\) with \(T = \)<code>max_loops</code>. Let
+  \(h^{(0)} = x\), and let every token start <em>active</em> with cumulative halting probability
+  \(c_i^{(-1)} = 0\). At loop \(t\):
+</p>
+<ol>
+  <li>
+    Run the shared block on the <strong>whole</strong> current sequence:
+    \(\tilde{h}^{(t)} = B\!\left(h^{(t)}\right)\). Keys and values are computed from the current
+    state of every position, including tokens that halted in an earlier loop.
+  </li>
+  <li>
+    For every token \(i\) that is still active, compute the halting probability
+    \[
+      p_i^{(t)} = \sigma\!\left(\tilde{h}^{(t)}_i \cdot w_{\text{halt}} + b_{\text{halt}}\right)
+    \]
+    and add it to the token's cumulative probability,
+    \(c_i^{(t)} = c_i^{(t-1)} + p_i^{(t)}\). The token's state becomes
+    \(h^{(t+1)}_i = \tilde{h}^{(t)}_i\).
+  </li>
+  <li>
+    An active token \(i\) <strong>halts</strong> at loop \(t\) if
+    \(c_i^{(t)} \ge \)<code>threshold</code>, or if \(t = T - 1\) (the last loop always halts every
+    token that is still active, even if its cumulative probability is below the threshold).
+  </li>
+  <li>
+    A token that halted at an earlier loop is <strong>frozen</strong>: its state is not changed,
+    \(h^{(t+1)}_i = h^{(t)}_i\), and its cumulative probability is not updated. It still takes part
+    in attention as a key/value position for the other tokens, using its frozen state.
+  </li>
+</ol>
+<p>
+  The output row of token \(i\) is its state when it halts, i.e.
+  \(\text{output}_i = \tilde{h}^{(t_i)}_i\) where \(t_i\) is the loop at which token \(i\) halts.
+  Equivalently, <code>output</code> \(= h^{(T)}\). Notes on edge cases:
+</p>
+<ul>
+  <li>If <code>max_loops</code> = 1, every token runs the block once and <code>output</code> = \(B(x)\), whatever the gate values are.</li>
+  <li>The comparison is inclusive (\(\ge\)). Cumulative probabilities are only accumulated over loops in which the token was active.</li>
+  <li>Once every token has halted, later loops would leave the sequence unchanged, so the result does not depend on whether they are run.</li>
+  <li>Tokens halt independently; different tokens in the same sequence may halt at different loops.</li>
+</ul>
+
+<h2>Implementation Requirements</h2>
+<ul>
+  <li>Use only native features (external libraries are not permitted)</li>
+  <li>The <code>solve</code> function signature must remain unchanged</li>
+  <li>The final result must be stored in the <code>output</code> tensor</li>
+  <li>RMSNorm uses \(\varepsilon = 10^{-5}\), with no mean subtraction and no additive bias</li>
+  <li>Apply causal masking: position \(i\) attends to positions \(j \le i\)</li>
+  <li>Halted tokens keep their frozen state but remain visible as keys and values</li>
+  <li>All inputs and outputs are 32-bit floating point; <code>threshold</code> is a 32-bit float</li>
+</ul>
+
+<h2>Weight Layout</h2>
+<p>All parameters are packed into a single contiguous <code>weights</code> buffer
+(656,129 floats) in the order below. All 2-D matrices are stored row-major
+with shape <code>(out_dim, in_dim)</code>.</p>
+
+<table style="border-collapse:separate; border-spacing:16px 6px;">
+  <tr>
+    <th style="text-align:left;">Parameter</th>
+    <th style="text-align:left;">Shape</th>
+    <th style="text-align:right;">Size</th>
+    <th style="text-align:right;">Offset</th>
+  </tr>
+  <tr><td>\(w_1\) (RMSNorm 1 scale)</td><td>(256,)</td><td style="text-align:right;">256</td><td style="text-align:right;">0</td></tr>
+  <tr><td>\(W_Q\)</td><td>(256, 256)</td><td style="text-align:right;">65,536</td><td style="text-align:right;">256</td></tr>
+  <tr><td>\(W_K\)</td><td>(256, 256)</td><td style="text-align:right;">65,536</td><td style="text-align:right;">65,792</td></tr>
+  <tr><td>\(W_V\)</td><td>(256, 256)</td><td style="text-align:right;">65,536</td><td style="text-align:right;">131,328</td></tr>
+  <tr><td>\(W_O\)</td><td>(256, 256)</td><td style="text-align:right;">65,536</td><td style="text-align:right;">196,864</td></tr>
+  <tr><td>\(w_2\) (RMSNorm 2 scale)</td><td>(256,)</td><td style="text-align:right;">256</td><td style="text-align:right;">262,400</td></tr>
+  <tr><td>\(W_{\text{gate}}\)</td><td>(512, 256)</td><td style="text-align:right;">131,072</td><td style="text-align:right;">262,656</td></tr>
+  <tr><td>\(W_{\text{up}}\)</td><td>(512, 256)</td><td style="text-align:right;">131,072</td><td style="text-align:right;">393,728</td></tr>
+  <tr><td>\(W_{\text{down}}\)</td><td>(256, 512)</td><td style="text-align:right;">131,072</td><td style="text-align:right;">524,800</td></tr>
+  <tr><td>\(w_{\text{halt}}\)</td><td>(256,)</td><td style="text-align:right;">256</td><td style="text-align:right;">655,872</td></tr>
+  <tr><td>\(b_{\text{halt}}\)</td><td>(1,)</td><td style="text-align:right;">1</td><td style="text-align:right;">656,128</td></tr>
+</table>
+
+<h2>Example</h2>
+<p>With <code>seq_len</code> = 4, <code>max_loops</code> = 4, <code>threshold</code> = 0.9,
+<code>x</code> drawn uniformly from [&minus;1, 1], and randomly initialized weights, the first four
+entries of each input row and of the corresponding output row (rounded to 4 decimals) are:</p>
+<p>
+\[
+x = \begin{bmatrix}
+-0.4433 & 0.3541 & 0.1959 & -0.8068 & \cdots \\
+-0.4707 & 0.1204 & -0.0511 & 0.0612 & \cdots \\
+-0.1354 & -0.7933 & 0.7634 & -0.0035 & \cdots \\
+-0.4269 & -0.9557 & 0.0155 & -0.5396 & \cdots
+\end{bmatrix}
+\qquad
+\text{output} = \begin{bmatrix}
+-0.5477 & -3.3691 & 1.0884 & -2.1059 & \cdots \\
+-4.1445 & -2.3877 & -2.1600 & -0.2608 & \cdots \\
+-0.4659 & -0.7908 & -1.7165 & 1.6494 & \cdots \\
+-0.1424 & -0.8036 & 0.2616 & -1.7070 & \cdots
+\end{bmatrix}
+\]
+</p>
+<p>
+  In this example tokens 2 and 3 halt at loop 0, token 0 halts at loop 1, and token 1 runs all
+  4 loops.
+</p>
+
+<h2>Constraints</h2>
+<ul>
+  <li><code>d_model</code> = 256, <code>n_heads</code> = 8, <code>head_dim</code> = 32,
+      <code>ffn_hidden</code> = 512</li>
+  <li>1 &le; <code>seq_len</code> &le; 4,096</li>
+  <li>1 &le; <code>max_loops</code> &le; 16</li>
+  <li>0.5 &le; <code>threshold</code> &le; 1.0</li>
+  <li><code>x</code> and <code>output</code> have shape (<code>seq_len</code>, 256);
+      <code>weights</code> has shape (656,129,)</li>
+  <li>All tensors use 32-bit floating point</li>
+  <li>Performance is measured with <code>seq_len</code> = 2,048, <code>max_loops</code> = 8,
+      <code>threshold</code> = 0.9</li>
+</ul>
