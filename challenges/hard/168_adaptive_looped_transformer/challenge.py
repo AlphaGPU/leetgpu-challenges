@@ -212,10 +212,13 @@ class Challenge(ChallengeBase):
         # 9: threshold at the low end of its range with a moderate gate
         tests.append(self._make_test_case(64, 5, threshold=0.5, seed=8, halt_w_scale=1.0))
 
-        # 10: threshold = 1.0 (upper end): halting needs cumulative probability >= 1, which a
-        # single step can only reach if p = 1; catches using > instead of >= only loosely, and
-        # remainder-style ACT rules that halt at 1 - eps
-        tests.append(self._make_test_case(100, 8, threshold=1.0, seed=9, halt_w_scale=1.5))
+        # 10: threshold = 1.0 (upper end): no token can halt at step 0, so halting needs at least
+        # two accumulated steps; catches remainder-style ACT rules that halt at 1 - eps. The gate
+        # is kept small (|logit| of a few units) so sigmoid never rounds to exactly 1.0 in fp32,
+        # which would make halting decisions depend on rounding rather than on the algorithm
+        tests.append(
+            self._make_test_case(100, 8, threshold=1.0, seed=9, halt_w_scale=0.15, halt_bias=-0.5)
+        )
 
         # 11: non-power-of-two length, more loops
         tests.append(self._make_test_case(255, 4, threshold=0.8, seed=10, halt_w_scale=1.0))
