@@ -109,7 +109,7 @@ class Challenge(ChallengeBase):
         }
 
     def _make_weights(self, halt_w_scale=0.5, halt_bias=0.0, zero_updates=False):
-        device = self.device
+        device = "cpu"
         dtype = torch.float32
         scale = 1.0 / math.sqrt(D)
         rms1_w = torch.empty(D, device=device, dtype=dtype).uniform_(0.8, 1.2)
@@ -143,9 +143,11 @@ class Challenge(ChallengeBase):
         zero_updates=False,
         ramp_halt=False,
     ):
+        # generate on the CPU so the data (and the example shown in challenge.html) is the same
+        # on every accelerator, then move to self.device
         torch.manual_seed(seed)
         dtype = torch.float32
-        device = self.device
+        device = "cpu"
         weights = self._make_weights(halt_w_scale, halt_bias, zero_updates)
         if zero_x:
             x = torch.zeros(seq_len, D, device=device, dtype=dtype)
@@ -161,9 +163,9 @@ class Challenge(ChallengeBase):
             weights[O_W_HALT] = -1.0
             weights[O_B_HALT] = 0.0
         return {
-            "x": x,
-            "output": torch.empty(seq_len, D, device=device, dtype=dtype),
-            "weights": weights,
+            "x": x.to(self.device),
+            "output": torch.empty(seq_len, D, device=self.device, dtype=dtype),
+            "weights": weights.to(self.device),
             "seq_len": seq_len,
             "max_loops": max_loops,
             "threshold": float(threshold),
