@@ -1,0 +1,126 @@
+<p>
+  Implement the backward pass of a <strong>causal depthwise 1D convolution followed by SiLU</strong>,
+  the short convolution applied before the sequence mixer in Mamba, Mamba-2 and Gated DeltaNet
+  layers. The forward pass computed
+  <code>y = silu(causal_conv1d(x, weight) + bias)</code> on a float32 channels-last input
+  <code>x</code> of shape <code>(B, L, D)</code>, with one length-<code>K</code> filter per channel.
+  Given <code>x</code>, <code>weight</code> of shape <code>(D, K)</code>, <code>bias</code> of shape
+  <code>(D,)</code> and the upstream gradient <code>dy</code> of shape <code>(B, L, D)</code>,
+  compute the gradients <code>dx</code>, <code>dweight</code> and <code>dbias</code>. The
+  pre-activation was not saved by the forward pass and must be recomputed.
+</p>
+
+<svg width="640" height="250" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg"
+     style="display:block; margin:20px auto; background:#222;">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="320" y="22" text-anchor="middle" fill="#e6e6e6" font-size="13" font-family="sans-serif" font-weight="bold">One channel d, one sequence b, K = 3</text>
+
+  <text x="20" y="64" fill="#c4c4c8" font-size="12" font-family="monospace">x</text>
+  <rect x="70" y="46" width="60" height="28" fill="#2e3d51" stroke="#5d7fac" rx="2"/>
+  <text x="100" y="65" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x[l-2]</text>
+  <rect x="140" y="46" width="60" height="28" fill="#2e3d51" stroke="#5d7fac" rx="2"/>
+  <text x="170" y="65" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x[l-1]</text>
+  <rect x="210" y="46" width="60" height="28" fill="#2e3d51" stroke="#5d7fac" rx="2"/>
+  <text x="240" y="65" text-anchor="middle" fill="#a1b9d9" font-size="12" font-family="monospace">x[l]</text>
+  <rect x="280" y="46" width="60" height="28" fill="#303134" stroke="#555" rx="2"/>
+  <text x="310" y="65" text-anchor="middle" fill="#8a8a8e" font-size="12" font-family="monospace">x[l+1]</text>
+  <rect x="350" y="46" width="60" height="28" fill="#303134" stroke="#555" rx="2"/>
+  <text x="380" y="65" text-anchor="middle" fill="#8a8a8e" font-size="12" font-family="monospace">x[l+2]</text>
+
+  <line x1="100" y1="76" x2="232" y2="112" stroke="#5d7fac" marker-end="url(#ah)"/>
+  <line x1="170" y1="76" x2="236" y2="112" stroke="#5d7fac" marker-end="url(#ah)"/>
+  <line x1="240" y1="76" x2="240" y2="112" stroke="#5d7fac" marker-end="url(#ah)"/>
+  <text x="440" y="96" fill="#a1b9d9" font-size="11" font-family="sans-serif">forward: pre[l] reads x[l-k] (causal)</text>
+
+  <text x="20" y="134" fill="#c4c4c8" font-size="12" font-family="monospace">g</text>
+  <rect x="70" y="116" width="60" height="28" fill="#303134" stroke="#555" rx="2"/>
+  <text x="100" y="135" text-anchor="middle" fill="#8a8a8e" font-size="12" font-family="monospace">g[l-2]</text>
+  <rect x="140" y="116" width="60" height="28" fill="#303134" stroke="#555" rx="2"/>
+  <text x="170" y="135" text-anchor="middle" fill="#8a8a8e" font-size="12" font-family="monospace">g[l-1]</text>
+  <rect x="210" y="116" width="60" height="28" fill="#213a2e" stroke="#5dac85" stroke-width="2" rx="2"/>
+  <text x="240" y="135" text-anchor="middle" fill="#a1d9bd" font-size="12" font-family="monospace">g[l]</text>
+  <rect x="280" y="116" width="60" height="28" fill="#213a2e" stroke="#5dac85" rx="2"/>
+  <text x="310" y="135" text-anchor="middle" fill="#a1d9bd" font-size="12" font-family="monospace">g[l+1]</text>
+  <rect x="350" y="116" width="60" height="28" fill="#213a2e" stroke="#5dac85" rx="2"/>
+  <text x="380" y="135" text-anchor="middle" fill="#a1d9bd" font-size="12" font-family="monospace">g[l+2]</text>
+
+  <line x1="240" y1="146" x2="240" y2="182" stroke="#ac875d" marker-end="url(#ah)"/>
+  <line x1="310" y1="146" x2="244" y2="182" stroke="#ac875d" marker-end="url(#ah)"/>
+  <line x1="380" y1="146" x2="248" y2="182" stroke="#ac875d" marker-end="url(#ah)"/>
+  <text x="440" y="166" fill="#d9bfa1" font-size="11" font-family="sans-serif">backward: dx[l] reads g[l+k] (anti-causal)</text>
+
+  <text x="20" y="204" fill="#c4c4c8" font-size="12" font-family="monospace">dx</text>
+  <rect x="210" y="186" width="60" height="28" fill="#303134" stroke="#ac875d" stroke-width="2" rx="2"/>
+  <text x="240" y="205" text-anchor="middle" fill="#d9bfa1" font-size="12" font-family="monospace">dx[l]</text>
+
+  <text x="320" y="238" text-anchor="middle" fill="#a6a6ab" font-size="11" font-family="sans-serif">dweight[d,k] and dbias[d] are reductions of g over every (b, l): one value per channel</text>
+</svg>
+
+<p>
+  For every batch element \(b\), position \(l\) and channel \(d\) (with \(x\) treated as zero
+  for \(l - k &lt; 0\) and \(g\) treated as zero for \(l + k \ge L\), within the same sequence):
+</p>
+<p>
+  \[
+  \begin{align}
+  \text{pre}_{b,l,d} &= \text{bias}_d + \sum_{k=0}^{K-1} \text{weight}_{d,k}\, x_{b,\,l-k,\,d}, \qquad
+  s = \sigma(\text{pre}_{b,l,d}) \\
+  g_{b,l,d} &= dy_{b,l,d} \cdot s\,\bigl(1 + \text{pre}_{b,l,d}\,(1 - s)\bigr) \\
+  dx_{b,l,d} &= \sum_{k=0}^{K-1} \text{weight}_{d,k}\, g_{b,\,l+k,\,d} \\
+  dweight_{d,k} &= \sum_{b=0}^{B-1} \sum_{l=0}^{L-1} g_{b,l,d}\, x_{b,\,l-k,\,d}, \qquad
+  dbias_d = \sum_{b=0}^{B-1} \sum_{l=0}^{L-1} g_{b,l,d}
+  \end{align}
+  \]
+</p>
+<p>
+  where \(\sigma\) is the logistic sigmoid. All 3D tensors are channels-last:
+  <code>x[b, l, d]</code> is stored at offset <code>(b &times; L + l) &times; D + d</code>, and
+  <code>weight[d, k]</code> at <code>d &times; K + k</code>. Sequences in a batch are independent:
+  the convolution never reaches across a sequence boundary.
+</p>
+
+<h2>Implementation Requirements</h2>
+<ul>
+  <li>Use only native features (external libraries are not permitted)</li>
+  <li>The <code>solve</code> function signature must remain unchanged</li>
+  <li>The results must be stored in <code>dx</code>, <code>dweight</code> and <code>dbias</code></li>
+  <li><code>dx</code>, <code>dweight</code> and <code>dbias</code> are not zero-initialized; every
+      element must be written</li>
+</ul>
+
+<h2>Example</h2>
+<p>
+  Input (<code>B</code> = 1, <code>L</code> = 4, <code>D</code> = 2, <code>K</code> = 2; rows of
+  <code>x</code>, <code>dy</code> and <code>dx</code> are positions <code>l</code>, columns are
+  channels <code>d</code>):
+  \[
+  x = \begin{bmatrix} 1.0 & -1.0 \\ 2.0 & 0.5 \\ 0.0 & 1.0 \\ -1.0 & 2.0 \end{bmatrix}, \quad
+  dy = \begin{bmatrix} 1.0 & 1.0 \\ 0.5 & -1.0 \\ -1.0 & 0.0 \\ 2.0 & 1.0 \end{bmatrix}, \quad
+  weight = \begin{bmatrix} 1.0 & 0.5 \\ -1.0 & 1.0 \end{bmatrix}, \quad
+  bias = \begin{bmatrix} 0.0 & 0.5 \end{bmatrix}
+  \]
+  Output:
+  \[
+  dx = \begin{bmatrix} 1.2025 & -1.1136 \\ 0.0859 & 0.0723 \\ -0.8553 & 0.2600 \\ 0.1447 & -0.2600 \end{bmatrix}, \quad
+  dweight = \begin{bmatrix} 1.8824 & -1.3056 \\ -0.5574 & 0.3324 \end{bmatrix}, \quad
+  dbias = \begin{bmatrix} 0.6944 & 1.2290 \end{bmatrix}
+  \]
+</p>
+
+<h2>Constraints</h2>
+<ul>
+  <li>1 &le; <code>B</code> &le; 16</li>
+  <li>1 &le; <code>L</code> &le; 8,192</li>
+  <li>1 &le; <code>D</code> &le; 8,192</li>
+  <li>1 &le; <code>K</code> &le; 8</li>
+  <li><code>B</code> &times; <code>L</code> &le; 65,536</li>
+  <li>All tensors are float32</li>
+  <li>Values of <code>x</code> and <code>dy</code> are in [&minus;50, 50]; values of
+      <code>weight</code> and <code>bias</code> are in [&minus;5, 5]</li>
+  <li>Performance is measured with <code>B</code> = 8, <code>L</code> = 2,048, <code>D</code> = 4,096,
+      <code>K</code> = 4</li>
+</ul>
