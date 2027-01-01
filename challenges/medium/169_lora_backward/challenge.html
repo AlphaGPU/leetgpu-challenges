@@ -1,0 +1,120 @@
+<p>
+  Implement the backward pass of a LoRA (Low-Rank Adaptation) linear layer, the operation run on
+  every adapted projection in every training step of LoRA / QLoRA fine-tuning. The forward pass
+  was \(y = x W^\top + s \cdot (x A^\top) B^\top\) with the base weight <code>W</code> frozen and
+  low-rank adapters <code>A</code> (<code>rank</code> &times; <code>d_in</code>) and
+  <code>B</code> (<code>d_out</code> &times; <code>rank</code>). Given the input activations
+  <code>x</code> and the upstream gradient <code>dy</code>, compute the adapter gradients
+  <code>dA</code>, <code>dB</code>, and add the LoRA contribution to the input gradient
+  <code>dx</code>, which already holds the frozen base path's gradient. All values are 32-bit
+  floating point numbers.
+</p>
+
+<svg width="640" height="230" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg"
+     style="display:block; margin:20px auto;">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="640" height="230" fill="#222"/>
+
+  <rect x="20" y="30" width="110" height="150" fill="#2b394b" stroke="#5d7fac" rx="2"/>
+  <text x="75" y="100" fill="#e6e6e6" font-family="monospace" font-size="13" text-anchor="middle">x</text>
+  <text x="75" y="118" fill="#a8b8cc" font-family="monospace" font-size="11" text-anchor="middle">T &#215; d_in</text>
+
+  <rect x="510" y="30" width="110" height="150" fill="#5e4b36" stroke="#ac8a5d" rx="2"/>
+  <text x="565" y="100" fill="#e6e6e6" font-family="monospace" font-size="13" text-anchor="middle">dy</text>
+  <text x="565" y="118" fill="#d9bfa1" font-family="monospace" font-size="11" text-anchor="middle">T &#215; d_out</text>
+
+  <rect x="190" y="30" width="40" height="150" fill="#2f5240" stroke="#5dac7f" rx="2"/>
+  <text x="210" y="100" fill="#e6e6e6" font-family="monospace" font-size="13" text-anchor="middle">h</text>
+  <text x="210" y="196" fill="#a8ccb8" font-family="monospace" font-size="11" text-anchor="middle">x A&#7488;</text>
+
+  <rect x="410" y="30" width="40" height="150" fill="#2f5240" stroke="#5dac7f" rx="2"/>
+  <text x="430" y="100" fill="#e6e6e6" font-family="monospace" font-size="13" text-anchor="middle">g</text>
+  <text x="430" y="196" fill="#a8ccb8" font-family="monospace" font-size="11" text-anchor="middle">dy B</text>
+
+  <line x1="130" y1="60" x2="186" y2="60" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="510" y1="60" x2="454" y2="60" stroke="#8a8a8e" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <text x="320" y="62" fill="#e6e6e6" font-family="monospace" font-size="12" text-anchor="middle">dB = s &#183; dy&#7488; h</text>
+  <text x="320" y="78" fill="#c4c4c8" font-family="monospace" font-size="10" text-anchor="middle">(d_out &#215; rank, sum over T)</text>
+  <text x="320" y="112" fill="#e6e6e6" font-family="monospace" font-size="12" text-anchor="middle">dA = s &#183; g&#7488; x</text>
+  <text x="320" y="128" fill="#c4c4c8" font-family="monospace" font-size="10" text-anchor="middle">(rank &#215; d_in, sum over T)</text>
+  <text x="320" y="162" fill="#e6e6e6" font-family="monospace" font-size="12" text-anchor="middle">dx += s &#183; g A</text>
+  <text x="320" y="178" fill="#c4c4c8" font-family="monospace" font-size="10" text-anchor="middle">(T &#215; d_in)</text>
+
+  <text x="320" y="218" fill="#c4c4c8" font-family="monospace" font-size="11" text-anchor="middle">rank &#8810; d_in, d_out: h and g are thin T &#215; rank matrices</text>
+</svg>
+
+<p>
+  With \(T\) = <code>num_tokens</code> and \(s\) = <code>lora_scale</code>, define the thin
+  intermediates
+  \[
+  h = x A^\top \in \mathbb{R}^{T \times \text{rank}}, \qquad
+  g = dy\, B \in \mathbb{R}^{T \times \text{rank}}
+  \]
+  and compute
+  \[
+  dA = s \cdot g^\top x, \qquad
+  dB = s \cdot dy^\top h, \qquad
+  dx \leftarrow dx + s \cdot g\, A
+  \]
+</p>
+
+<h2>Implementation Requirements</h2>
+<ul>
+  <li>Implement the <code>solve</code> function; do not change its signature.</li>
+  <li>External libraries are not permitted.</li>
+  <li>All matrices are row-major: <code>x</code> is <code>num_tokens</code> &times;
+      <code>d_in</code>, <code>A</code> is <code>rank</code> &times; <code>d_in</code>,
+      <code>B</code> is <code>d_out</code> &times; <code>rank</code>, <code>dy</code> is
+      <code>num_tokens</code> &times; <code>d_out</code>.</li>
+  <li><code>dx</code> (<code>num_tokens</code> &times; <code>d_in</code>) is input and output: it
+      holds the base-path gradient on entry, and \(s \cdot g A\) must be <em>added</em> to it.</li>
+  <li>Write <code>dA</code> (<code>rank</code> &times; <code>d_in</code>) and <code>dB</code>
+      (<code>d_out</code> &times; <code>rank</code>). They are not zero-initialized; every element
+      must be written.</li>
+  <li>Use <code>float32</code> operands and accumulate in <code>float32</code> or better; rounding
+      inputs or the intermediates <code>h</code>, <code>g</code> to FP16 or BF16 is outside the
+      tolerance.</li>
+</ul>
+
+<h2>Example</h2>
+<p>
+  Input: <code>num_tokens</code> = 2, <code>d_in</code> = 3, <code>d_out</code> = 2,
+  <code>rank</code> = 2, <code>lora_scale</code> = 0.5
+  \[
+  x = \begin{bmatrix} 1 & 0 & 2 \\ 0 & -1 & 1 \end{bmatrix}, \quad
+  A = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & -1 \end{bmatrix}, \quad
+  B = \begin{bmatrix} 1 & 0 \\ -1 & 2 \end{bmatrix}
+  \]
+  \[
+  dy = \begin{bmatrix} 1 & 2 \\ 3 & 1 \end{bmatrix}, \quad
+  dx_{\text{in}} = \begin{bmatrix} 0.5 & 0 & -0.5 \\ 1 & 1 & 1 \end{bmatrix}
+  \]
+  Intermediates:
+  \[
+  h = \begin{bmatrix} 1 & -2 \\ -1 & -2 \end{bmatrix}, \quad
+  g = \begin{bmatrix} -1 & 4 \\ 2 & 2 \end{bmatrix}
+  \]
+  Output:
+  \[
+  dA = \begin{bmatrix} -0.5 & -1 & 0 \\ 2 & -1 & 5 \end{bmatrix}, \quad
+  dB = \begin{bmatrix} -1 & -4 \\ 0.5 & -3 \end{bmatrix}, \quad
+  dx = \begin{bmatrix} 0 & 1.5 & -2.5 \\ 2 & 3 & 0 \end{bmatrix}
+  \]
+</p>
+
+<h2>Constraints</h2>
+<ul>
+  <li>1 &le; <code>num_tokens</code> &le; 16,384</li>
+  <li>1 &le; <code>d_in</code>, <code>d_out</code> &le; 16,384</li>
+  <li>1 &le; <code>rank</code> &le; 64</li>
+  <li>0 &lt; <code>lora_scale</code> &le; 4</li>
+  <li>Values of <code>x</code>, <code>dy</code> and the input <code>dx</code> are in [-1, 1];
+      values of <code>A</code> and <code>B</code> are in [-0.1, 0.1]</li>
+  <li>Performance is measured with <code>num_tokens</code> = 8,192, <code>d_in</code> = 4,096,
+      <code>d_out</code> = 11,008, <code>rank</code> = 16, <code>lora_scale</code> = 2.0</li>
+</ul>
