@@ -129,7 +129,7 @@ HTML fragment with four required sections:
 
 ## Starter Code
 
-Must compile/run without errors but not solve the problem. No comments except the parameter description comment (e.g., `// A, B, C are device pointers`).
+Must compile/run without errors but not solve the problem. No comments except the Pallas comment for JAX starters that support TPU v5e and the parameter description comment (e.g., `// A, B, C are device pointers`).
 
 **Rules:**
 - Easy problems: provide kernel scaffold with grid/block setup
@@ -145,6 +145,18 @@ Must compile/run without errors but not solve the problem. No comments except th
 - CuTe: `challenges/easy/1_vector_add/starter/starter.cute.py`
 - Mojo: `challenges/easy/1_vector_add/starter/starter.mojo`
 
+### Pallas on TPU v5e
+
+For challenges that support JAX on TPU v5e, add the following comment to `starter/starter.jax.py`, near the top, after any shebang, encoding line, or module docstring:
+
+```python
+# On TPU v5e, you can write kernels with Pallas:
+# from jax.experimental import pallas as pl
+# from jax.experimental.pallas import tpu as pltpu
+```
+
+This is the only exception to the rule about additional starter comments.
+
 ### Parameter Description Comment
 
 Each starter file must have exactly one comment describing the parameters, placed directly before the `solve` function. Use these exact templates:
@@ -159,7 +171,7 @@ Each starter file must have exactly one comment describing the parameters, place
 **Rules:**
 - Easy challenges: include the parenthetical `(i.e. pointers to memory on the GPU)` for CUDA/Mojo (matches vector_add reference)
 - Medium/Hard challenges: omit the parenthetical — just `are device pointers`
-- No other comments anywhere in the starter file
+- No other comments anywhere in the starter file, except the Pallas comment in JAX starters that support TPU v5e
 - List only input/output tensor parameter names, not size parameters
 
 ## Creation Workflow
@@ -210,7 +222,7 @@ Verify every item before submitting. This is the single source of truth — work
 
 ### Starter files
 - [ ] All 6 files present: `.cu`, `.pytorch.py`, `.triton.py`, `.jax.py`, `.cute.py`, `.mojo`
-- [ ] Exactly 1 parameter description comment per file, no other comments
+- [ ] Exactly 1 parameter description comment per file, plus the Pallas comment at the top of JAX starters that support TPU v5e; no other comments
 - [ ] CUDA/Mojo use "device pointers"; easy challenges include `(i.e. pointers to memory on the GPU)`, medium/hard omit it
 - [ ] PyTorch/Triton/CuTe use "tensors on the GPU"; JAX uses "tensors on device" and also has `# return output tensor directly`
 - [ ] Starters compile/run but do NOT produce correct output
