@@ -105,7 +105,7 @@ For a NEW challenge, it is only safe if ALL of these hold (otherwise safe=false 
 - every tensor allocation in generate_* uses device=self.device, never a hardcoded "cuda";
 - functional tests cover edge cases and several sizes; atol/rtol are sensible for the dtype (not loose enough to accept wrong answers);
 - generate_performance_test memory (all inputs+outputs) fits 5x within 16GB, i.e. under ~3.2GB total;
-- starters compile but do not solve the problem, with only the parameter comment; Mojo uses Mojo 1.1 style
+- starters compile but do not solve the problem, with only the parameter comment and, for JAX starters that support TPU v5e, the Pallas comment from CLAUDE.md; Mojo uses Mojo 1.1 style
   (max.gpu imports, MutAnyOrigin, single-arg ctx.compile_function[kernel]());
 - challenge.html matches the signature and examples in challenge.py.
 For edits to existing challenge html/starters or docs: safe only if the change is clearly a correct, intended fix.
